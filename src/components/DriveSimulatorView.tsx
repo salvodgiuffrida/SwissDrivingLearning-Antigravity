@@ -18,6 +18,9 @@ import {
   Target,
   PanelRight,
   Trophy,
+  Gauge,
+  CornerUpLeft,
+  CornerUpRight,
 } from 'lucide-react';
 import type { Lang } from '../types';
 import {
@@ -71,6 +74,13 @@ const SIM_UI: Record<
     rearFog: string;
     hazards: string;
     horn: string;
+    cruise: string;
+    reverse: string;
+    mirrorLabel: string;
+    tramBehindAlert: string;
+    ambulanceBehindAlert: string;
+    turnLeftBadge: string;
+    turnRightBadge: string;
     tourComplete: string;
     tourCompleteSub: string;
     passedBadge: string;
@@ -82,8 +92,8 @@ const SIM_UI: Record<
   en: {
     title: 'First-Person Swiss 3D Driving Simulator',
     subtitle:
-      'Drive from the cockpit through 15 interactive Swiss traffic rules — practice a single rule or take the continuous 4.5 km Grand Tour.',
-    grandTour: 'Continuous Grand Tour (All 15)',
+      'Drive from the cockpit with realistic turning, live Rear-View Mirror & Cruise Control (C) through 18 Swiss traffic rules — single scenario or continuous Grand Tour.',
+    grandTour: 'Continuous Grand Tour (All 18)',
     singleMode: 'Single Scenario',
     restart: 'Restart',
     pause: 'Pause',
@@ -97,13 +107,20 @@ const SIM_UI: Record<
     retryBtn: 'Retry',
     nextBtn: 'Next Scenario',
     resetStats: 'Reset checklist',
-    controlsHint: 'Keyboard: W/↑ Gas · S/↓ Brake · A/D or ←/→ Steer · Q/E Blinkers · L Low Beam · F Rear Fog · H Hazards · Space Horn',
+    controlsHint: 'W/↑ Gas · S/↓ Brake · A/D Steer (Turn) · C Cruise Control · Q/E Blinkers · L Low Beam · F Rear Fog · H Hazards · R Reverse · Space Horn',
     brake: 'BRAKE',
     gas: 'GAS',
     lowBeam: 'Low Beam',
     rearFog: 'Rear Fog',
     hazards: 'Hazards',
     horn: 'Horn',
+    cruise: 'Cruise',
+    reverse: 'REV',
+    mirrorLabel: 'REAR-VIEW MIRROR',
+    tramBehindAlert: 'TRAM BEHIND!',
+    ambulanceBehindAlert: 'AMBULANCE BEHIND!',
+    turnLeftBadge: 'TURN LEFT 90°',
+    turnRightBadge: 'TURN RIGHT 90°',
     tourComplete: 'Swiss Grand Tour Complete!',
     tourCompleteSub: 'Check your side panel to retry any failed scenarios or run the full drive again.',
     passedBadge: 'SCENARIO PASSED',
@@ -114,8 +131,8 @@ const SIM_UI: Record<
   it: {
     title: 'Simulatore di Guida 3D Svizzero (Visuale Conducente)',
     subtitle:
-      'Guida dall’abitacolo attraverso 15 regole svizzere interattive — scegli un singolo scenario oppure affronta il Gran Tour continuo di 4,5 km.',
-    grandTour: 'Gran Tour Continuo (Tutti i 15)',
+      'Guida dall’abitacolo con svolte reali, specchietto retrovisore live e Cruise Control (C) attraverso 18 regole svizzere — scenario singolo o Gran Tour continuo.',
+    grandTour: 'Gran Tour Continuo (Tutti i 18)',
     singleMode: 'Scenario Singolo',
     restart: 'Ricomincia',
     pause: 'Pausa',
@@ -129,13 +146,20 @@ const SIM_UI: Record<
     retryBtn: 'Riprova',
     nextBtn: 'Prossimo',
     resetStats: 'Azzera lista',
-    controlsHint: 'Tastiera: W/↑ Gas · S/↓ Freno · A/D o ←/→ Sterzo · Q/E Frecce · L Anabbaglianti · F Retronebbia · H 4 Frecce · Spazio Clacson',
+    controlsHint: 'W/↑ Gas · S/↓ Freno · A/D Sterzo/Svolta · C Cruise Control · Q/E Frecce · L Anabbaglianti · F Retronebbia · H 4 Frecce · R Retro · Spazio Clacson',
     brake: 'FRENO',
     gas: 'GAS',
     lowBeam: 'Anabbagl.',
     rearFog: 'Retronebbia',
     hazards: '4 Frecce',
     horn: 'Clacson',
+    cruise: 'Cruise',
+    reverse: 'RETRO',
+    mirrorLabel: 'SPECCHIETTO',
+    tramBehindAlert: 'TRAM DIETRO!',
+    ambulanceBehindAlert: 'AMBULANZA DIETRO!',
+    turnLeftBadge: 'SVOLTA SINISTRA 90°',
+    turnRightBadge: 'SVOLTA DESTRA 90°',
     tourComplete: 'Gran Tour Svizzero Completato!',
     tourCompleteSub: 'Usa il pannello laterale per ripetere gli scenari falliti o ripartire.',
     passedBadge: 'SCENARIO SUPERATO',
@@ -146,8 +170,8 @@ const SIM_UI: Record<
   de: {
     title: 'Schweizer 3D-Fahrsimulator (Cockpit-Perspektive)',
     subtitle:
-      'Fahre aus Fahrersicht durch 15 interaktive Schweizer Verkehrsregeln — übe ein einzelnes Szenario oder fahre die durchgehende 4.5-km-Grand-Tour.',
-    grandTour: 'Durchgehende Grand Tour (Alle 15)',
+      'Fahre mit echtem Abbiegen, Live-Rückspiegel & Tempomat (C) durch 18 Schweizer Verkehrsregeln — Einzelszenario oder durchgehende Grand Tour.',
+    grandTour: 'Durchgehende Grand Tour (Alle 18)',
     singleMode: 'Einzelszenario',
     restart: 'Neu starten',
     pause: 'Pause',
@@ -161,13 +185,20 @@ const SIM_UI: Record<
     retryBtn: 'Nochmal',
     nextBtn: 'Nächstes',
     resetStats: 'Liste zurücksetzen',
-    controlsHint: 'Tastatur: W/↑ Gas · S/↓ Bremse · A/D oder ←/→ Lenken · Q/E Blinker · L Abblendlicht · F Nebelschlusslicht · H Warnblinker · Leertaste Hupe',
+    controlsHint: 'W/↑ Gas · S/↓ Bremse · A/D Lenken/Abbiegen · C Tempomat · Q/E Blinker · L Abblendlicht · F Nebelschluss. · H Warnblinker · R Rückwärts · Leertaste Hupe',
     brake: 'BREMSE',
     gas: 'GAS',
     lowBeam: 'Abblendlicht',
     rearFog: 'Nebelschluss.',
     hazards: 'Warnblinker',
     horn: 'Hupe',
+    cruise: 'Tempomat',
+    reverse: 'RÜCK',
+    mirrorLabel: 'RÜCKSPIEGEL',
+    tramBehindAlert: 'TRAM HINTEN!',
+    ambulanceBehindAlert: 'RETTUNG HINTEN!',
+    turnLeftBadge: '90° LINKS ABBIEGEN',
+    turnRightBadge: '90° RECHTS ABBIEGEN',
     tourComplete: 'Schweizer Grand Tour abgeschlossen!',
     tourCompleteSub: 'Im Seitenpanel kannst du fehlgeschlagene Szenarien direkt wiederholen.',
     passedBadge: 'SZENARIO BESTANDEN',
@@ -197,6 +228,7 @@ export const DriveSimulatorView: React.FC<DriveSimulatorViewProps> = ({
   const [telemetry, setTelemetry] = useState<SimTelemetry>({
     speedKmh: 38,
     steerAngle: 0,
+    headingDeg: 0,
     carX: 2.25,
     carZ: -8,
     activeScenarioId: 'speed-50-town',
@@ -208,6 +240,11 @@ export const DriveSimulatorView: React.FC<DriveSimulatorViewProps> = ({
     lowBeam: false,
     rearFog: false,
     hazards: false,
+    reverseGear: false,
+    cruiseEnabled: false,
+    cruiseTargetKmh: 0,
+    rearAlert: null,
+    turnHint: null,
     trafficLightPhase: null,
     paused: false,
     finishedTour: false,
@@ -289,6 +326,10 @@ export const DriveSimulatorView: React.FC<DriveSimulatorViewProps> = ({
         eng.toggleRearFog();
       } else if (key === 'h' && !e.repeat) {
         eng.toggleHazards();
+      } else if (key === 'c' && !e.repeat) {
+        eng.toggleCruiseControl();
+      } else if (key === 'r' && !e.repeat) {
+        eng.toggleReverse();
       } else if (e.key === ' ' && !e.repeat) {
         e.preventDefault();
         eng.honk();
@@ -420,7 +461,11 @@ export const DriveSimulatorView: React.FC<DriveSimulatorViewProps> = ({
           <button
             type="button"
             onClick={() => engineRef.current?.setPaused(!telemetry.paused)}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 cursor-pointer"
+            className={`inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold cursor-pointer ${
+              telemetry.paused
+                ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200'
+            }`}
           >
             {telemetry.paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
             {telemetry.paused ? t.resume : t.pause}
@@ -450,37 +495,76 @@ export const DriveSimulatorView: React.FC<DriveSimulatorViewProps> = ({
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_285px] xl:grid-cols-[minmax(0,1fr)_330px]">
         {/* === LEFT: 3D FIRST-PERSON COCKPIT === */}
         <div className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 shadow-lg dark:border-slate-800">
+          {/* Clean Objective Header Strip ABOVE the Windshield (keeps Rear-View Mirror 100% unobstructed!) */}
+          <div className="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-3.5 py-2.5 text-white">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1">
+                <SwissSignSvg signId={activeScenario.signId} className="h-8 w-8" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="truncate text-xs font-black text-white">
+                    {activeScenario.title[lang]}
+                  </span>
+                  <span className="shrink-0 rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">
+                    {telemetry.distanceRemainingM} m
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[11px] leading-snug text-slate-300">
+                  {activeScenario.objective[lang]}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-full border-[3.5px] border-red-600 bg-white text-slate-950 shadow-md">
+              <span className="text-[7px] font-extrabold uppercase leading-none text-slate-500">
+                {t.limit}
+              </span>
+              <span className="text-sm font-black leading-none">{activeScenario.speedLimit}</span>
+            </div>
+          </div>
+
           {/* 3D Windshield Container */}
-          <div className="relative h-[380px] w-full select-none sm:h-[460px]">
+          <div className="relative h-[360px] w-full select-none sm:h-[430px]">
             <div ref={mountRef} className="h-full w-full" />
 
             {/* Subtle Cockpit Windshield A-Pillars & Hood Frame */}
             <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-slate-950/90 to-transparent" />
             <div className="pointer-events-none absolute inset-y-0 right-0 w-3 bg-gradient-to-l from-slate-950/90 to-transparent" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
 
-            {/* Top Objective HUD Overlay */}
-            <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
-              <div className="flex max-w-md items-center gap-3 rounded-2xl border border-white/15 bg-slate-950/80 px-3.5 py-2.5 text-white shadow-lg backdrop-blur-md">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/95 p-1">
-                  <SwissSignSvg signId={activeScenario.signId} className="h-10 w-10" />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="truncate text-xs font-black text-white">
-                      {activeScenario.title[lang]}
-                    </span>
-                    <span className="shrink-0 rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">
-                      {telemetry.distanceRemainingM} m
-                    </span>
+            {/* Live Rear-View Mirror Label (sits cleanly at top-center above/on mirror bezel!) */}
+            <div className="pointer-events-none absolute top-1 left-1/2 flex -translate-x-1/2 flex-col items-center">
+              <div
+                className={`rounded-full border px-2.5 py-0.5 text-[9px] font-black tracking-widest shadow-md ${
+                  telemetry.rearAlert
+                    ? 'border-amber-400 bg-amber-500 text-slate-950 animate-pulse'
+                    : 'border-slate-700 bg-slate-950/85 text-slate-300'
+                }`}
+              >
+                {telemetry.rearAlert === 'tram-behind'
+                  ? `🚊 ${t.tramBehindAlert}`
+                  : telemetry.rearAlert === 'ambulance-behind'
+                    ? `🚑 ${t.ambulanceBehindAlert}`
+                    : t.mirrorLabel}
+              </div>
+            </div>
+
+            {/* Minimal Unobtrusive Turn & Traffic Light Badges in Windshield Corners */}
+            <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+              <div>
+                {telemetry.turnHint && (
+                  <div className="inline-flex items-center gap-1 rounded-2xl border border-sky-400/60 bg-sky-950/90 px-2.5 py-1.5 text-[11px] font-black text-sky-200 shadow-lg backdrop-blur-md">
+                    {telemetry.turnHint === 'left' ? (
+                      <CornerUpLeft className="h-4 w-4 text-sky-300" />
+                    ) : (
+                      <CornerUpRight className="h-4 w-4 text-sky-300" />
+                    )}
+                    {telemetry.turnHint === 'left' ? t.turnLeftBadge : t.turnRightBadge}
                   </div>
-                  <p className="mt-0.5 text-[11px] leading-snug text-slate-200">
-                    {activeScenario.objective[lang]}
-                  </p>
-                </div>
+                )}
               </div>
 
-              {/* Right HUD: Speed Limit Circle + Traffic Light Indicator */}
               <div className="flex items-center gap-2">
                 {telemetry.trafficLightPhase && (
                   <div className="flex items-center gap-1.5 rounded-2xl border border-white/15 bg-slate-950/85 px-3 py-2 text-xs font-black text-white shadow-lg backdrop-blur-md">
@@ -507,13 +591,6 @@ export const DriveSimulatorView: React.FC<DriveSimulatorViewProps> = ({
                     />
                   </div>
                 )}
-
-                <div className="flex h-14 w-14 flex-col items-center justify-center rounded-full border-4 border-red-600 bg-white text-slate-950 shadow-lg">
-                  <span className="text-[9px] font-extrabold uppercase leading-none text-slate-500">
-                    {t.limit}
-                  </span>
-                  <span className="text-lg font-black leading-none">{activeScenario.speedLimit}</span>
-                </div>
               </div>
             </div>
 
@@ -618,10 +695,11 @@ export const DriveSimulatorView: React.FC<DriveSimulatorViewProps> = ({
           </div>
 
           {/* === DRIVER'S COCKPIT DASHBOARD & TOUCH/KEYBOARD CONTROLS === */}
-          <div className="border-t border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 px-4 py-3 text-white">
-            <div className="grid items-center gap-3 sm:grid-cols-[auto_1fr_auto]">
+          <div className="border-t border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 px-3 py-3 text-white">
+            {/* Row 1: Steer Left/Wheel/Right · Speedometer+Blinkers · Brake/Gas Pedals (zero clipping!) */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
               {/* Left: Steering Wheel + Touch Steer Buttons */}
-              <div className="flex items-center justify-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onPointerDown={() => setControlHold('left', true)}
@@ -629,23 +707,20 @@ export const DriveSimulatorView: React.FC<DriveSimulatorViewProps> = ({
                   onPointerLeave={() => setControlHold('left', false)}
                   onPointerCancel={() => setControlHold('left', false)}
                   aria-label="Steer Left"
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-700 bg-slate-800 text-white active:bg-red-600 select-none touch-none cursor-pointer"
+                  className="flex h-11 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-white active:bg-red-600 select-none touch-none cursor-pointer"
                 >
-                  <ChevronLeft className="h-6 w-6" />
+                  <ChevronLeft className="h-5 w-5" />
                 </button>
 
-                {/* Live Rotating Steering Wheel */}
-                <div className="relative flex h-16 w-16 items-center justify-center">
+                <div className="relative flex h-14 w-14 items-center justify-center">
                   <svg
                     viewBox="0 0 100 100"
-                    className="h-16 w-16 transition-transform duration-75"
+                    className="h-14 w-14 transition-transform duration-75"
                     style={{ transform: `rotate(${telemetry.steerAngle * 95}deg)` }}
                   >
                     <circle cx="50" cy="50" r="42" fill="none" stroke="#CBD5E1" strokeWidth="9" />
                     <circle cx="50" cy="50" r="42" fill="none" stroke="#334155" strokeWidth="4" />
-                    {/* Top red center marker */}
                     <rect x="47" y="4" width="6" height="10" rx="2" fill="#EF4444" />
-                    {/* Spokes */}
                     <line x1="12" y1="50" x2="88" y2="50" stroke="#64748B" strokeWidth="8" />
                     <line x1="50" y1="50" x2="50" y2="88" stroke="#64748B" strokeWidth="9" />
                     <circle cx="50" cy="50" r="14" fill="#1E293B" stroke="#94A3B8" strokeWidth="2.5" />
@@ -661,121 +736,71 @@ export const DriveSimulatorView: React.FC<DriveSimulatorViewProps> = ({
                   onPointerLeave={() => setControlHold('right', false)}
                   onPointerCancel={() => setControlHold('right', false)}
                   aria-label="Steer Right"
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-700 bg-slate-800 text-white active:bg-red-600 select-none touch-none cursor-pointer"
+                  className="flex h-11 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-white active:bg-red-600 select-none touch-none cursor-pointer"
                 >
-                  <ChevronRight className="h-6 w-6" />
+                  <ChevronRight className="h-5 w-5" />
                 </button>
               </div>
 
-              {/* Center: Digital Speedometer + Instrument Cluster Toggles */}
-              <div className="flex flex-col items-center gap-2">
-                <div className="flex items-center gap-3">
-                  {/* Left Turn Indicator */}
-                  <button
-                    type="button"
-                    onClick={() => engineRef.current?.toggleLeftBlinker()}
-                    title="Left Blinker (Q)"
-                    className={`flex h-9 items-center gap-1 rounded-xl border px-2.5 text-xs font-black transition cursor-pointer ${
-                      telemetry.blinkLeft || telemetry.hazards
-                        ? 'border-emerald-400 bg-emerald-500/25 text-emerald-300 animate-pulse'
-                        : 'border-slate-700 bg-slate-800/80 text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    ← <span className="text-[10px] opacity-75">Q</span>
-                  </button>
+              {/* Center: Blinkers + Digital Speedometer */}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => engineRef.current?.toggleLeftBlinker()}
+                  title="Left Blinker (Q)"
+                  className={`flex h-9 items-center gap-1 rounded-xl border px-2 text-xs font-black transition cursor-pointer ${
+                    telemetry.blinkLeft || telemetry.hazards
+                      ? 'border-emerald-400 bg-emerald-500/25 text-emerald-300 animate-pulse'
+                      : 'border-slate-700 bg-slate-800/80 text-slate-400 hover:text-white'
+                  }`}
+                >
+                  ← <span className="text-[10px] opacity-75">Q</span>
+                </button>
 
-                  {/* Digital Speedometer */}
-                  <div
-                    className={`flex min-w-[104px] flex-col items-center rounded-2xl border px-3 py-1.5 ${
-                      isSpeeding
-                        ? 'border-red-500 bg-red-950/60 text-red-300'
+                <div
+                  className={`flex min-w-[96px] flex-col items-center rounded-2xl border px-2.5 py-1.5 ${
+                    isSpeeding
+                      ? 'border-red-500 bg-red-950/60 text-red-300'
+                      : telemetry.cruiseEnabled
+                        ? 'border-cyan-400 bg-cyan-950/50 text-cyan-200'
                         : 'border-slate-700 bg-slate-950 text-white'
-                    }`}
-                  >
-                    <span className="text-2xl font-black leading-none tabular-nums">
-                      {telemetry.speedKmh}
-                    </span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      km/h
-                    </span>
-                  </div>
-
-                  {/* Right Turn Indicator */}
-                  <button
-                    type="button"
-                    onClick={() => engineRef.current?.toggleRightBlinker()}
-                    title="Right Blinker (E)"
-                    className={`flex h-9 items-center gap-1 rounded-xl border px-2.5 text-xs font-black transition cursor-pointer ${
-                      telemetry.blinkRight || telemetry.hazards
-                        ? 'border-emerald-400 bg-emerald-500/25 text-emerald-300 animate-pulse'
-                        : 'border-slate-700 bg-slate-800/80 text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    <span className="text-[10px] opacity-75">E</span> →
-                  </button>
+                  }`}
+                >
+                  <span className="text-xl font-black leading-none tabular-nums">
+                    {telemetry.speedKmh}
+                  </span>
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                    {telemetry.reverseGear
+                      ? 'REV km/h'
+                      : telemetry.cruiseEnabled
+                        ? `CRUISE ${telemetry.cruiseTargetKmh}`
+                        : 'km/h'}
+                  </span>
                 </div>
 
-                {/* Headlight / Fog / Hazard / Horn Switch Bank */}
-                <div className="flex flex-wrap items-center justify-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => engineRef.current?.toggleLowBeam()}
-                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
-                      telemetry.lowBeam
-                        ? 'border-emerald-400 bg-emerald-500/25 text-emerald-300'
-                        : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500'
-                    }`}
-                  >
-                    <Lightbulb className="h-3.5 w-3.5" />
-                    {t.lowBeam} <kbd className="rounded bg-black/30 px-1 text-[10px]">L</kbd>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => engineRef.current?.toggleRearFog()}
-                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
-                      telemetry.rearFog
-                        ? 'border-amber-400 bg-amber-500/25 text-amber-300'
-                        : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500'
-                    }`}
-                  >
-                    <CloudFog className="h-3.5 w-3.5" />
-                    {t.rearFog} <kbd className="rounded bg-black/30 px-1 text-[10px]">F</kbd>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => engineRef.current?.toggleHazards()}
-                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
-                      telemetry.hazards
-                        ? 'border-red-400 bg-red-500/30 text-red-200 animate-pulse'
-                        : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500'
-                    }`}
-                  >
-                    <AlertTriangle className="h-3.5 w-3.5" />
-                    {t.hazards} <kbd className="rounded bg-black/30 px-1 text-[10px]">H</kbd>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => engineRef.current?.honk()}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-300 hover:border-slate-500 active:bg-slate-700 cursor-pointer"
-                  >
-                    <Megaphone className="h-3.5 w-3.5" />
-                    {t.horn}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => engineRef.current?.toggleRightBlinker()}
+                  title="Right Blinker (E)"
+                  className={`flex h-9 items-center gap-1 rounded-xl border px-2 text-xs font-black transition cursor-pointer ${
+                    telemetry.blinkRight || telemetry.hazards
+                      ? 'border-emerald-400 bg-emerald-500/25 text-emerald-300 animate-pulse'
+                      : 'border-slate-700 bg-slate-800/80 text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <span className="text-[10px] opacity-75">E</span> →
+                </button>
               </div>
 
               {/* Right: Touch/Mouse BRAKE & GAS Pedals */}
-              <div className="flex items-center justify-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onPointerDown={() => setControlHold('brake', true)}
                   onPointerUp={() => setControlHold('brake', false)}
                   onPointerLeave={() => setControlHold('brake', false)}
                   onPointerCancel={() => setControlHold('brake', false)}
-                  className="flex h-14 w-16 flex-col items-center justify-center rounded-2xl border border-red-500/50 bg-red-950/70 text-[10px] font-black text-red-200 active:bg-red-600 active:text-white select-none touch-none cursor-pointer"
+                  className="flex h-12 w-14 flex-col items-center justify-center rounded-xl border border-red-500/50 bg-red-950/70 text-[10px] font-black text-red-200 active:bg-red-600 active:text-white select-none touch-none cursor-pointer"
                 >
                   <span>{t.brake}</span>
                   <span className="mt-0.5 text-[9px] opacity-70">S / ↓</span>
@@ -787,7 +812,7 @@ export const DriveSimulatorView: React.FC<DriveSimulatorViewProps> = ({
                   onPointerUp={() => setControlHold('gas', false)}
                   onPointerLeave={() => setControlHold('gas', false)}
                   onPointerCancel={() => setControlHold('gas', false)}
-                  className="flex h-16 w-16 flex-col items-center justify-center rounded-2xl border border-emerald-500/50 bg-emerald-950/70 text-[10px] font-black text-emerald-200 active:bg-emerald-600 active:text-white select-none touch-none cursor-pointer"
+                  className="flex h-13 w-14 flex-col items-center justify-center rounded-xl border border-emerald-500/50 bg-emerald-950/70 text-[10px] font-black text-emerald-200 active:bg-emerald-600 active:text-white select-none touch-none cursor-pointer"
                 >
                   <span>{t.gas}</span>
                   <span className="mt-0.5 text-[9px] opacity-70">W / ↑</span>
@@ -795,7 +820,83 @@ export const DriveSimulatorView: React.FC<DriveSimulatorViewProps> = ({
               </div>
             </div>
 
-            <p className="mt-2.5 hidden text-center text-[11px] text-slate-400 sm:block">
+            {/* Row 2: Instrument Switch Bank (Cruise / Low Beam / Rear Fog / Hazards / REV / Horn) */}
+            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 border-t border-slate-800/80 pt-2.5">
+              <button
+                type="button"
+                onClick={() => engineRef.current?.toggleCruiseControl()}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  telemetry.cruiseEnabled
+                    ? 'border-cyan-400 bg-cyan-500/25 text-cyan-200'
+                    : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500'
+                }`}
+              >
+                <Gauge className="h-3.5 w-3.5" />
+                {t.cruise} <kbd className="rounded bg-black/30 px-1 text-[10px]">C</kbd>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => engineRef.current?.toggleLowBeam()}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  telemetry.lowBeam
+                    ? 'border-emerald-400 bg-emerald-500/25 text-emerald-300'
+                    : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500'
+                }`}
+              >
+                <Lightbulb className="h-3.5 w-3.5" />
+                {t.lowBeam} <kbd className="rounded bg-black/30 px-1 text-[10px]">L</kbd>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => engineRef.current?.toggleRearFog()}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  telemetry.rearFog
+                    ? 'border-amber-400 bg-amber-500/25 text-amber-300'
+                    : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500'
+                }`}
+              >
+                <CloudFog className="h-3.5 w-3.5" />
+                {t.rearFog} <kbd className="rounded bg-black/30 px-1 text-[10px]">F</kbd>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => engineRef.current?.toggleHazards()}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  telemetry.hazards
+                    ? 'border-red-400 bg-red-500/30 text-red-200 animate-pulse'
+                    : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500'
+                }`}
+              >
+                <AlertTriangle className="h-3.5 w-3.5" />
+                {t.hazards} <kbd className="rounded bg-black/30 px-1 text-[10px]">H</kbd>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => engineRef.current?.toggleReverse()}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  telemetry.reverseGear
+                    ? 'border-purple-400 bg-purple-500/25 text-purple-200'
+                    : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500'
+                }`}
+              >
+                {t.reverse} <kbd className="rounded bg-black/30 px-1 text-[10px]">R</kbd>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => engineRef.current?.honk()}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-300 hover:border-slate-500 active:bg-slate-700 cursor-pointer"
+              >
+                <Megaphone className="h-3.5 w-3.5" />
+                {t.horn}
+              </button>
+            </div>
+
+            <p className="mt-2 hidden text-center text-[10px] text-slate-400 sm:block">
               {t.controlsHint}
             </p>
           </div>

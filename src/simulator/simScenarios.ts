@@ -15,7 +15,10 @@ export type SimScenarioId =
   | 'zipper-merge'
   | 'emergency-corridor'
   | 'dense-fog-50m'
-  | 'alpine-postauto';
+  | 'alpine-postauto'
+  | 'turn-left-tram-front'
+  | 'turn-left-tram-behind'
+  | 'turn-right-tram-behind';
 
 export type SimStatus = 'remaining' | 'passed' | 'failed';
 
@@ -533,6 +536,105 @@ export const SIM_SCENARIOS: SimScenarioDef[] = [
       en: 'Did not pull into the right passing bay for the descending PostAuto!',
       it: 'Non ti sei spostato nella piazzola a destra per l’AutoPostale!',
       de: 'Nicht in die rechte Ausweichstelle für das PostAuto ausgewichen!',
+    },
+  },
+  {
+    id: 'turn-left-tram-front',
+    index: 15,
+    topic: 'vulnerable',
+    signId: 'warning-tram',
+    legalRef: 'SVG Art. 38 Abs. 1 · VRV Art. 25',
+    speedLimit: 50,
+    startZ: -4500,
+    endZ: -4800,
+    spawnX: 2.35,
+    spawnSpeedKmh: 34,
+    environment: 'town',
+    title: {
+      en: '16. Left Turn Across Tracks (Tram from Front)',
+      it: '16. Svolta a sinistra sui binari (Tram di fronte)',
+      de: '16. Linksabbiegen über Gleise (Tram von vorne)',
+    },
+    objective: {
+      en: 'Signal LEFT (Q), stop BEFORE the central tracks while the oncoming tram passes, then steer LEFT 90° into the side street!',
+      it: 'Freccia SINISTRA (Q), fermati PRIMA dei binari mentre passa il tram di fronte, poi svolta a SINISTRA di 90°!',
+      de: 'LINKS blinken (Q), VOR den Gleisen warten bis das entgegenkommende Tram vorbei ist, dann 90° LINKS abbiegen!',
+    },
+    passMsg: {
+      en: 'Textbook left turn! Yielded to the oncoming tram and kept the tracks clear.',
+      it: 'Svolta a sinistra perfetta! Hai dato precedenza al tram di fronte senza occupare i binari.',
+      de: 'Perfekt links abgebogen! Dem entgegenkommenden Tram Vortritt gelassen und Gleise freigehalten.',
+    },
+    defaultFailMsg: {
+      en: 'Must signal LEFT (Q), stay off the tracks until the oncoming tram passes, then turn LEFT into the junction!',
+      it: 'Devi segnalare a SINISTRA (Q), attendere fuori dai binari il passaggio del tram di fronte e poi svoltare a sinistra!',
+      de: 'Links blinken (Q), vor den Gleisen auf das entgegenkommende Tram warten und dann 90° links abbiegen!',
+    },
+  },
+  {
+    id: 'turn-left-tram-behind',
+    index: 16,
+    topic: 'vulnerable',
+    signId: 'warning-tram',
+    legalRef: 'SVG Art. 38 Abs. 1 · VRV Art. 25',
+    speedLimit: 50,
+    startZ: -4800,
+    endZ: -5100,
+    spawnX: 2.55,
+    spawnSpeedKmh: 34,
+    environment: 'town',
+    title: {
+      en: '17. Left Turn Across Tracks (Tram from Behind)',
+      it: '17. Svolta a sinistra sui binari (Tram da dietro)',
+      de: '17. Linksabbiegen über Gleise (Tram von hinten)',
+    },
+    objective: {
+      en: 'Check your REAR-VIEW MIRROR! Signal LEFT (Q), wait off the tracks until the tram from BEHIND passes, then turn LEFT 90°!',
+      it: 'Guarda nello SPECCHIETTO! Freccia SINISTRA (Q), attendi fuori dai binari il tram da DIETRO, poi svolta a SINISTRA di 90°!',
+      de: 'In den RÜCKSPIEGEL schauen! LINKS blinken (Q), vor den Gleisen auf das Tram von HINTEN warten, dann 90° LINKS abbiegen!',
+    },
+    passMsg: {
+      en: 'Great mirror check! Never cut across a Swiss tram approaching from behind!',
+      it: 'Ottimo controllo allo specchietto! Mai tagliare la strada a un tram che arriva da dietro!',
+      de: 'Super Spiegelblick! Niemals vor einem von hinten nahenden Tram über die Gleise abbiegen!',
+    },
+    defaultFailMsg: {
+      en: 'Check the mirror! Signal LEFT (Q), yield to the tram overtaking from BEHIND, then turn LEFT into the side street!',
+      it: 'Controlla lo specchietto! Freccia SINISTRA (Q), lascia passare il tram da dietro e poi svolta a sinistra!',
+      de: 'Rückspiegel beachten! Links blinken (Q), Tram von hinten passieren lassen und danach links abbiegen!',
+    },
+  },
+  {
+    id: 'turn-right-tram-behind',
+    index: 17,
+    topic: 'vulnerable',
+    signId: 'warning-tram',
+    legalRef: 'SVG Art. 38 Abs. 1 · VRV Art. 25',
+    speedLimit: 50,
+    startZ: -5100,
+    endZ: -5400,
+    spawnX: 0.9,
+    spawnSpeedKmh: 34,
+    environment: 'town',
+    title: {
+      en: '18. Right Turn Across Side Tracks (Tram from Behind)',
+      it: '18. Svolta a destra sui binari laterali (Tram da dietro)',
+      de: '18. Rechtsabbiegen über Gleise (Tram von hinten)',
+    },
+    objective: {
+      en: 'Tram rails run on your RIGHT! Check mirror, signal RIGHT (E), wait for the tram from BEHIND to pass, then turn RIGHT 90°!',
+      it: 'Binari sul lato DESTRO! Specchietto, freccia DESTRA (E), attendi il tram da DIETRO, poi svolta a DESTRA di 90°!',
+      de: 'Tramgleise RECHTS! Spiegelblick, RECHTS blinken (E), Tram von HINTEN vorbeilassen, dann 90° RECHTS abbiegen!',
+    },
+    passMsg: {
+      en: 'Spotless right turn across side tram tracks — checked behind & yielded cleanly!',
+      it: 'Svolta a destra impeccabile sui binari laterali — controllo specchietto perfetto!',
+      de: 'Sauberes Rechtsabbiegen über die seitlichen Tramgleise — Schulterblick & Vortritt top!',
+    },
+    defaultFailMsg: {
+      en: 'Signal RIGHT (E), check your mirror & yield to the tram on the right rails from BEHIND before turning right!',
+      it: 'Metti freccia DESTRA (E), controlla lo specchietto e lascia passare il tram da dietro sui binari di destra prima di svoltare!',
+      de: 'Rechts blinken (E), Spiegel prüfen und Tram von hinten auf dem rechten Gleis passieren lassen, dann rechts abbiegen!',
     },
   },
 ];
