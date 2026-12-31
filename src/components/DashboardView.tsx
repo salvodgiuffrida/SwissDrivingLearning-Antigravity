@@ -209,7 +209,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           <button
             type="button"
-            onClick={() => onNavigate('scenarios')}
+            onClick={() => onNavigate('simulator')}
             className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-xs transition hover:border-emerald-300 hover:shadow-sm cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-700"
           >
             <div className="flex items-center justify-between">

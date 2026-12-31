@@ -1,0 +1,542 @@
+import type { LocalizedText, SignId, TopicId } from '../types';
+
+export type SimScenarioId =
+  | 'speed-50-town'
+  | 'tempo-30-zone'
+  | 'encounter-zone-20'
+  | 'stop-sign'
+  | 'rechtsvortritt'
+  | 'pedestrian-crossing'
+  | 'tram-priority'
+  | 'traffic-light-red-amber'
+  | 'roundabout-exit'
+  | 'tunnel-lights'
+  | 'autostrasse-100'
+  | 'zipper-merge'
+  | 'emergency-corridor'
+  | 'dense-fog-50m'
+  | 'alpine-postauto';
+
+export type SimStatus = 'remaining' | 'passed' | 'failed';
+
+export interface SimScenarioDef {
+  id: SimScenarioId;
+  index: number;
+  topic: TopicId;
+  signId: SignId;
+  legalRef: string;
+  speedLimit: number;
+  startZ: number;
+  endZ: number;
+  spawnX: number;
+  spawnSpeedKmh: number;
+  environment: 'town' | 'residential' | 'cobble' | 'tunnel' | 'autostrasse' | 'autobahn' | 'fog' | 'alpine';
+  title: LocalizedText;
+  objective: LocalizedText;
+  passMsg: LocalizedText;
+  defaultFailMsg: LocalizedText;
+}
+
+export const SEGMENT_LENGTH = 300;
+
+export const SIM_SCENARIOS: SimScenarioDef[] = [
+  {
+    id: 'speed-50-town',
+    index: 0,
+    topic: 'speeds',
+    signId: 'prohib-speed-50',
+    legalRef: 'VRV Art. 4a Abs. 1 lit. a',
+    speedLimit: 50,
+    startZ: 0,
+    endZ: -300,
+    spawnX: 2.25,
+    spawnSpeedKmh: 38,
+    environment: 'town',
+    title: {
+      en: '1. Built-Up Area (50 km/h)',
+      it: '1. Centro Abitato (50 km/h)',
+      de: '1. Innerorts (50 km/h)',
+    },
+    objective: {
+      en: 'Enter the Swiss village and hold a steady speed ≤ 50 km/h.',
+      it: 'Entra nell’abitato svizzero mantenendo velocità ≤ 50 km/h.',
+      de: 'Fahre ins Dorf und halte maximal 50 km/h ein.',
+    },
+    passMsg: {
+      en: 'Clean town driving — stayed safely within 50 km/h!',
+      it: 'Guida pulita nell’abitato — entro i 50 km/h!',
+      de: 'Sauber innerorts gefahren — 50 km/h eingehalten!',
+    },
+    defaultFailMsg: {
+      en: 'Exceeded 50 km/h built-up limit (innerorts +21 km/h = license withdrawal!).',
+      it: 'Superato il limite di 50 km/h nell’abitato!',
+      de: '50 km/h innerorts überschritten!',
+    },
+  },
+  {
+    id: 'tempo-30-zone',
+    index: 1,
+    topic: 'speeds',
+    signId: 'prohib-speed-30-zone',
+    legalRef: 'SSV Art. 22a',
+    speedLimit: 30,
+    startZ: -300,
+    endZ: -600,
+    spawnX: 2.25,
+    spawnSpeedKmh: 45,
+    environment: 'residential',
+    title: {
+      en: '2. Tempo-30 Zone',
+      it: '2. Zona 30',
+      de: '2. Tempo-30-Zone',
+    },
+    objective: {
+      en: 'Brake before the 30 ZONE sign and keep speed ≤ 30 km/h through the zone.',
+      it: 'Rallenta prima del cartello ZONA 30 e mantieni ≤ 30 km/h.',
+      de: 'Vor dem Tempo-30-Signal bremsen und ≤ 30 km/h halten.',
+    },
+    passMsg: {
+      en: 'Smooth deceleration — Tempo-30 respected!',
+      it: 'Decelerazione fluida — Zona 30 rispettata!',
+      de: 'Sauber abgebremst — Tempo-30-Zone eingehalten!',
+    },
+    defaultFailMsg: {
+      en: 'Drove faster than 30 km/h inside the Tempo-30 zone!',
+      it: 'Velocità superiore a 30 km/h nella Zona 30!',
+      de: 'Schneller als 30 km/h in der Tempo-30-Zone!',
+    },
+  },
+  {
+    id: 'encounter-zone-20',
+    index: 2,
+    topic: 'speeds',
+    signId: 'info-encounter-zone',
+    legalRef: 'SSV Art. 22b',
+    speedLimit: 20,
+    startZ: -600,
+    endZ: -900,
+    spawnX: 2.0,
+    spawnSpeedKmh: 28,
+    environment: 'cobble',
+    title: {
+      en: '3. Encounter Zone (20 km/h)',
+      it: '3. Zona d’incontro (20 km/h)',
+      de: '3. Begegnungszone (20 km/h)',
+    },
+    objective: {
+      en: 'Stay ≤ 20 km/h and yield to pedestrians crossing anywhere in the shared street.',
+      it: 'Resta ≤ 20 km/h e dai precedenza ai pedoni nella strada condivisa.',
+      de: 'Maximal 20 km/h fahren und Fussgängern überall Vortritt lassen.',
+    },
+    passMsg: {
+      en: 'Great caution — 20 km/h & pedestrian priority respected!',
+      it: 'Ottima prudenza — 20 km/h e precedenza pedoni rispettati!',
+      de: 'Vorbildlich — 20 km/h & Fussgängervortritt beachtet!',
+    },
+    defaultFailMsg: {
+      en: 'Too fast (> 20 km/h) or failed to yield to a pedestrian in the Encounter Zone!',
+      it: 'Troppo veloce (> 20 km/h) o mancata precedenza ai pedoni!',
+      de: 'Zu schnell (> 20 km/h) oder Fussgänger in Begegnungszone missachtet!',
+    },
+  },
+  {
+    id: 'stop-sign',
+    index: 3,
+    topic: 'priority',
+    signId: 'prio-stop',
+    legalRef: 'SSV Art. 36 Abs. 1',
+    speedLimit: 50,
+    startZ: -900,
+    endZ: -1200,
+    spawnX: 2.25,
+    spawnSpeedKmh: 36,
+    environment: 'town',
+    title: {
+      en: '4. Mandatory STOP Sign',
+      it: '4. Segnale STOP obbligatorio',
+      de: '4. Stop-Signal (Vollhalt)',
+    },
+    objective: {
+      en: 'Come to a COMPLETE standstill (0 km/h) before the white stop line, then proceed.',
+      it: 'Fermati COMPLETAMENTE (0 km/h) prima della linea bianca di arresto, poi riparti.',
+      de: 'Vor der weissen Haltelinie VOLLSTÄNDIG anhalten (0 km/h), dann weiterfahren.',
+    },
+    passMsg: {
+      en: 'Perfect full stop at the Haltelinie — no rolling stop!',
+      it: 'Arresto completo perfetto alla linea di STOP!',
+      de: 'Perfekter Vollhalt an der Haltelinie!',
+    },
+    defaultFailMsg: {
+      en: 'Rolling stop! All wheels MUST come to 0 km/h before the white stop line.',
+      it: 'Non ti sei fermato del tutto allo STOP (0 km/h obbligatori)!',
+      de: 'Roll-Stop! Alle Räder müssen vor der Haltelinie vollständig stillstehen!',
+    },
+  },
+  {
+    id: 'rechtsvortritt',
+    index: 4,
+    topic: 'priority',
+    signId: 'warning-intersection',
+    legalRef: 'SVG Art. 36 Abs. 2 · SSV 3.06',
+    speedLimit: 50,
+    startZ: -1200,
+    endZ: -1500,
+    spawnX: 2.25,
+    spawnSpeedKmh: 36,
+    environment: 'residential',
+    title: {
+      en: '5. Right-Before-Left (Rechtsvortritt)',
+      it: '5. Precedenza da destra',
+      de: '5. Rechtsvortritt (SSV 3.06)',
+    },
+    objective: {
+      en: 'A red car approaches from your RIGHT at an unmarked junction — yield until it clears!',
+      it: 'Un’auto rossa arriva da DESTRA all’incrocio — dai precedenza finché non passa!',
+      de: 'Ein rotes Auto kommt von RECHTS — warte vor der Kreuzung, bis es vorbei ist!',
+    },
+    passMsg: {
+      en: 'Yielded cleanly to the vehicle from the right!',
+      it: 'Precedenza da destra concessa correttamente!',
+      de: 'Rechtsvortritt sauber gewährt!',
+    },
+    defaultFailMsg: {
+      en: 'Cut off the red car coming from your right (Rechtsvortritt violation)!',
+      it: 'Hai tagliato la strada al veicolo da destra!',
+      de: 'Rechtsvortritt missachtet — rotes Fahrzeug von rechts hatte Vortritt!',
+    },
+  },
+  {
+    id: 'pedestrian-crossing',
+    index: 5,
+    topic: 'vulnerable',
+    signId: 'info-pedestrian-crossing',
+    legalRef: 'SVG Art. 33 Abs. 2',
+    speedLimit: 50,
+    startZ: -1500,
+    endZ: -1800,
+    spawnX: 2.25,
+    spawnSpeedKmh: 42,
+    environment: 'town',
+    title: {
+      en: '6. Yellow Pedestrian Crossing',
+      it: '6. Strisce pedonali gialle',
+      de: '6. Gelber Fussgängerstreifen',
+    },
+    objective: {
+      en: 'Stop before the yellow zebra stripes while the pedestrian crosses.',
+      it: 'Fermati prima delle strisce gialle mentre il pedone attraversa.',
+      de: 'Vor dem gelben Zebrastreifen anhalten, bis der Fussgänger vorbei ist.',
+    },
+    passMsg: {
+      en: 'Stopped safely for the pedestrian on the yellow crossing!',
+      it: 'Arresto sicuro per il pedone sulle strisce gialle!',
+      de: 'Sicher vor dem Fussgängerstreifen angehalten!',
+    },
+    defaultFailMsg: {
+      en: 'Did not yield to the pedestrian on the yellow Swiss crossing!',
+      it: 'Mancata precedenza al pedone sulle strisce gialle!',
+      de: 'Fussgänger auf dem gelben Zebrastreifen nicht durchgelassen!',
+    },
+  },
+  {
+    id: 'tram-priority',
+    index: 6,
+    topic: 'vulnerable',
+    signId: 'warning-tram',
+    legalRef: 'SVG Art. 38 Abs. 1',
+    speedLimit: 50,
+    startZ: -1800,
+    endZ: -2100,
+    spawnX: 2.25,
+    spawnSpeedKmh: 40,
+    environment: 'town',
+    title: {
+      en: '7. Swiss Tram Priority',
+      it: '7. Precedenza del Tram',
+      de: '7. Tram-Vortritt',
+    },
+    objective: {
+      en: 'A Swiss tram approaches from your LEFT — stop clear of the rails until it passes!',
+      it: 'Un tram svizzero arriva da SINISTRA — fermati prima dei binari finché non passa!',
+      de: 'Ein Tram kommt von LINKS — vor den Gleisen warten, bis das Tram durch ist!',
+    },
+    passMsg: {
+      en: 'Correct — trams have priority even when approaching from your left!',
+      it: 'Esatto — il tram ha precedenza anche venendo da sinistra!',
+      de: 'Richtig — das Tram hat selbst von links Vortritt!',
+    },
+    defaultFailMsg: {
+      en: 'Failed to yield to the tram! Trams always have priority over cars at unmarked tracks.',
+      it: 'Mancata precedenza al tram!',
+      de: 'Tram-Vortritt missachtet — Schienenfahrzeuge haben Vorrang!',
+    },
+  },
+  {
+    id: 'traffic-light-red-amber',
+    index: 7,
+    topic: 'signals',
+    signId: 'warning-traffic-lights',
+    legalRef: 'SSV Art. 68 Abs. 4–5',
+    speedLimit: 50,
+    startZ: -2100,
+    endZ: -2400,
+    spawnX: 2.25,
+    spawnSpeedKmh: 42,
+    environment: 'town',
+    title: {
+      en: '8. Traffic Light (Red → Red+Amber → Green)',
+      it: '8. Semaforo (Rosso → Rosso+Giallo → Verde)',
+      de: '8. Ampel (Rot → Rot+Gelb → Grün)',
+    },
+    objective: {
+      en: 'Stop at RED, stay still during RED+AMBER, and cross only on GREEN!',
+      it: 'Fermati col ROSSO, attendi durante ROSSO+GIALLO e parti solo col VERDE!',
+      de: 'Bei ROT halten, bei ROT+GELB noch stehen bleiben und erst bei GRÜN losfahren!',
+    },
+    passMsg: {
+      en: 'Disciplined start — waited for Green without jumping Red+Amber!',
+      it: 'Partenza impeccabile — hai atteso il Verde senza bruciare il Rosso+Giallo!',
+      de: 'Sauber bei Grün angefahren — Rot+Gelb korrekt abgewartet!',
+    },
+    defaultFailMsg: {
+      en: 'Crossed the stop line during Red or Red+Amber!',
+      it: 'Hai superato la linea con il Rosso o Rosso+Giallo!',
+      de: 'Haltelinie bei Rot oder Rot+Gelb überfahren!',
+    },
+  },
+  {
+    id: 'roundabout-exit',
+    index: 8,
+    topic: 'roundabouts',
+    signId: 'mand-roundabout',
+    legalRef: 'VRV Art. 41b',
+    speedLimit: 40,
+    startZ: -2400,
+    endZ: -2700,
+    spawnX: 2.25,
+    spawnSpeedKmh: 36,
+    environment: 'town',
+    title: {
+      en: '9. Swiss Roundabout & Exit Signal',
+      it: '9. Rotonda svizzera e freccia in uscita',
+      de: '9. Kreisverkehr & Rechtsblinken',
+    },
+    objective: {
+      en: 'Yield to circulating red car, enter WITHOUT left blinker, and activate RIGHT blinker (E) to exit!',
+      it: 'Dai precedenza all’auto rossa, entra SENZA freccia a sinistra e attiva freccia DESTRA (E) per uscire!',
+      de: 'Rotem Auto im Kreisel Vortritt lassen, ohne Linksblinken einfahren & zum Ausfahren RECHTS blinken (E)!',
+    },
+    passMsg: {
+      en: 'Textbook Swiss roundabout — no entry blinker, clean RIGHT signal on exit!',
+      it: 'Rotonda svizzera da manuale — freccia a destra perfetta in uscita!',
+      de: 'Kreisel wie im Lehrbuch — sauber rechts geblinkt beim Ausfahren!',
+    },
+    defaultFailMsg: {
+      en: 'Roundabout rule missed: yield on entry, no left signal entering, MUST signal RIGHT (E) exiting!',
+      it: 'Errore in rotonda: cedi all’ingresso, niente freccia a sinistra entrando, freccia DESTRA (E) in uscita!',
+      de: 'Kreiselfehler: Vortritt beachten, beim Einfahren nicht links blinken, beim Ausfahren RECHTS blinken (E)!',
+    },
+  },
+  {
+    id: 'tunnel-lights',
+    index: 9,
+    topic: 'alpine',
+    signId: 'info-tunnel',
+    legalRef: 'VRV Art. 30 Abs. 1 · Art. 39 Abs. 2',
+    speedLimit: 80,
+    startZ: -2700,
+    endZ: -3000,
+    spawnX: 2.25,
+    spawnSpeedKmh: 44,
+    environment: 'tunnel',
+    title: {
+      en: '10. Swiss Road Tunnel (Low Beams)',
+      it: '10. Galleria svizzera (Anabbaglianti)',
+      de: '10. Strassentunnel (Abblendlicht)',
+    },
+    objective: {
+      en: 'Switch ON Low-Beam headlights (L) BEFORE entering the tunnel portal & stay ≤ 80 km/h!',
+      it: 'Accendi gli ANABBAGLIANTI (L) PRIMA di entrare in galleria e resta ≤ 80 km/h!',
+      de: 'Schalte VOR der Tunneleinfahrt ABBLENDLICHT (L) ein und fahre ≤ 80 km/h!',
+    },
+    passMsg: {
+      en: 'Low beams switched on before the portal & safe tunnel speed!',
+      it: 'Anabbaglianti accesi prima dell’ingresso e velocità sicura in galleria!',
+      de: 'Abblendlicht vor dem Portal eingeschaltet & sicheres Tunneltempo!',
+    },
+    defaultFailMsg: {
+      en: 'Entered tunnel without Low-Beam headlights (L) or exceeded 80 km/h!',
+      it: 'Ingresso in galleria senza anabbaglianti (L) o oltre 80 km/h!',
+      de: 'Ohne Abblendlicht (L) in den Tunnel gefahren oder schneller als 80 km/h!',
+    },
+  },
+  {
+    id: 'autostrasse-100',
+    index: 10,
+    topic: 'speeds',
+    signId: 'info-autostrasse',
+    legalRef: 'VRV Art. 4a Abs. 1 lit. c · SSV 4.03',
+    speedLimit: 100,
+    startZ: -3000,
+    endZ: -3300,
+    spawnX: 2.25,
+    spawnSpeedKmh: 76,
+    environment: 'autostrasse',
+    title: {
+      en: '11. Autostrasse (100 km/h Limit)',
+      it: '11. Semiautostrada (Limite 100 km/h)',
+      de: '11. Autostrasse (Tempo 100)',
+    },
+    objective: {
+      en: 'Green sign with white car = 100 km/h! Cruise smoothly between 70–100 km/h.',
+      it: 'Segnale verde con auto bianca = 100 km/h! Mantieni tra 70 e 100 km/h.',
+      de: 'Grünes Signal mit weissem Auto = 100 km/h! Zügig zwischen 70–100 km/h fahren.',
+    },
+    passMsg: {
+      en: 'Nailed the Autostrasse — didn’t confuse 100 km/h with 120 km/h Autobahn!',
+      it: 'Perfetto sulla Semiautostrada — limite 100 km/h rispettato!',
+      de: 'Autostrasse gemeistert — 100 km/h eingehalten (nicht mit 120 verwechselt)!',
+    },
+    defaultFailMsg: {
+      en: 'Exceeded 100 km/h on Autostrasse (or drove too slowly < 65 km/h)!',
+      it: 'Superati i 100 km/h in Semiautostrada (o troppo lento < 65 km/h)!',
+      de: 'Über 100 km/h auf der Autostrasse (oder zu langsam < 65 km/h)!',
+    },
+  },
+  {
+    id: 'zipper-merge',
+    index: 11,
+    topic: 'motorways',
+    signId: 'info-lane-reduction',
+    legalRef: 'VRV Art. 8 Abs. 5 (2021)',
+    speedLimit: 80,
+    startZ: -3300,
+    endZ: -3600,
+    spawnX: -2.25,
+    spawnSpeedKmh: 65,
+    environment: 'autobahn',
+    title: {
+      en: '12. Zipper Merge (Reissverschluss)',
+      it: '12. Principio della cerniera',
+      de: '12. Reissverschlussprinzip (2021)',
+    },
+    objective: {
+      en: 'Left lane closes with orange cones ahead — signal RIGHT (E) and merge cleanly into the right lane!',
+      it: 'La corsia sinistra chiude con coni arancioni — freccia DESTRA (E) e immettiti a destra!',
+      de: 'Linke Spur endet mit orangen Pylonen — RECHTS blinken (E) und sauber rechts einfädeln!',
+    },
+    passMsg: {
+      en: 'Smooth zipper merge with right turn signal!',
+      it: 'Immissione a cerniera fluida con freccia a destra!',
+      de: 'Sauberes Reissverschluss-Einfädeln mit Rechtsblinken!',
+    },
+    defaultFailMsg: {
+      en: 'Hit the orange roadwork cones or merged without signaling RIGHT (E)!',
+      it: 'Hai urtato i coni arancioni o cambiato corsia senza freccia DESTRA (E)!',
+      de: 'Pylonen touchiert oder ohne Rechtsblinken (E) Spur gewechselt!',
+    },
+  },
+  {
+    id: 'emergency-corridor',
+    index: 12,
+    topic: 'motorways',
+    signId: 'warning-traffic-jam',
+    legalRef: 'VRV Art. 36 Abs. 7 (2021)',
+    speedLimit: 60,
+    startZ: -3600,
+    endZ: -3900,
+    spawnX: -2.2,
+    spawnSpeedKmh: 48,
+    environment: 'autobahn',
+    title: {
+      en: '13. Emergency Corridor (Rettungsgasse)',
+      it: '13. Corsia di emergenza (Rettungsgasse)',
+      de: '13. Rettungsgasse bilden (2021)',
+    },
+    objective: {
+      en: 'Traffic slows on the Autobahn! Slow down & steer FAR LEFT (A/←) so the ambulance passes on your right!',
+      it: 'Traffico rallentato in autostrada! Rallenta e spostati TUTTO A SINISTRA per far passare l’ambulanza!',
+      de: 'Stau auf der Autobahn! Tempo reduzieren & auf der linken Spur GANZ NACH LINKS fahren!',
+    },
+    passMsg: {
+      en: 'Corridor cleared — Swiss ambulance passed cleanly on your right!',
+      it: 'Rettungsgasse formata — l’ambulanza è passata senza ostacoli!',
+      de: 'Rettungsgasse vorbildlich gebildet — Rettung konnte frei passieren!',
+    },
+    defaultFailMsg: {
+      en: 'Blocked the emergency corridor! Leftmost lane MUST move FAR LEFT for Rettungsgasse.',
+      it: 'Hai bloccato la Rettungsgasse: sulla corsia sinistra spostati TUTTO A SINISTRA!',
+      de: 'Rettungsgasse blockiert! Linke Spur muss ganz nach LINKS ausweichen!',
+    },
+  },
+  {
+    id: 'dense-fog-50m',
+    index: 13,
+    topic: 'special',
+    signId: 'warning-other-danger',
+    legalRef: 'VRV Art. 30 Abs. 4',
+    speedLimit: 50,
+    startZ: -3900,
+    endZ: -4200,
+    spawnX: 2.25,
+    spawnSpeedKmh: 62,
+    environment: 'fog',
+    title: {
+      en: '14. Dense Fog (< 50 m Visibility)',
+      it: '14. Nebbia fitta (< 50 m visibilità)',
+      de: '14. Dichter Nebel (< 50 m Sicht)',
+    },
+    objective: {
+      en: 'Visibility drops under 50 m! Switch ON Rear Fog Light (F) AND slow down to ≤ 50 km/h!',
+      it: 'Visibilità sotto i 50 m! Accendi il RETRONEBBIA (F) E rallenta a ≤ 50 km/h!',
+      de: 'Sichtweite unter 50 m! NEBELSCHLUSSLICHT (F) einschalten UND auf ≤ 50 km/h drosseln!',
+    },
+    passMsg: {
+      en: 'Rear fog light activated & safe speed kept in < 50 m fog!',
+      it: 'Retronebbia acceso e velocità sicura nella nebbia fitta!',
+      de: 'Nebelschlusslicht aktiv & Tempo sicher an dichten Nebel angepasst!',
+    },
+    defaultFailMsg: {
+      en: 'Forgot Rear Fog Light (F) or drove > 50 km/h in thick < 50 m fog!',
+      it: 'Hai dimenticato il retronebbia (F) o superato i 50 km/h nella nebbia!',
+      de: 'Nebelschlusslicht (F) vergessen oder zu schnell (> 50 km/h) im Nebel!',
+    },
+  },
+  {
+    id: 'alpine-postauto',
+    index: 14,
+    topic: 'alpine',
+    signId: 'info-mountain-post',
+    legalRef: 'SVG Art. 45 · VRV Art. 38',
+    speedLimit: 50,
+    startZ: -4200,
+    endZ: -4500,
+    spawnX: 1.4,
+    spawnSpeedKmh: 36,
+    environment: 'alpine',
+    title: {
+      en: '15. Mountain Postal Road & PostAuto',
+      it: '15. Strada alpina e AutoPostale',
+      de: '15. Bergpoststrasse & PostAuto',
+    },
+    objective: {
+      en: 'A yellow Swiss PostAuto descends the narrow pass! Pull right into the passing bay & stop until it passes!',
+      it: 'Un AutoPostale giallo scende dal passo stretto! Spostati a destra nella piazzola e attendi che passi!',
+      de: 'Ein gelbes PostAuto kommt talwärts! Fahre rechts in die Ausweichstelle und warte!',
+    },
+    passMsg: {
+      en: 'Bravo! Pulled into the Ausweichstelle and yielded to the Swiss PostAuto!',
+      it: 'Bravo! Sei entrato nella piazzola lasciando passare l’AutoPostale svizzero!',
+      de: 'Stark! Sauber in die Ausweichstelle gefahren und PostAuto durchgelassen!',
+    },
+    defaultFailMsg: {
+      en: 'Did not pull into the right passing bay for the descending PostAuto!',
+      it: 'Non ti sei spostato nella piazzola a destra per l’AutoPostale!',
+      de: 'Nicht in die rechte Ausweichstelle für das PostAuto ausgewichen!',
+    },
+  },
+];
+
+export const SIM_SCENARIO_MAP = Object.fromEntries(
+  SIM_SCENARIOS.map((s) => [s.id, s])
+) as Record<SimScenarioId, SimScenarioDef>;

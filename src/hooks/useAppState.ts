@@ -12,6 +12,7 @@ const DEFAULT_PROGRESS: UserProgress = {
   mistakes: [],
   bookmarks: [],
   examHistory: [],
+  simResults: {},
   lastStudyDate: null,
   streakDays: 0,
 };
@@ -218,6 +219,21 @@ export function useAppState() {
     }));
   }, []);
 
+  const recordSimResult = useCallback((scenarioId: string, status: 'passed' | 'failed') => {
+    setProgress((prev) => ({
+      ...prev,
+      ...updateStreak(prev),
+      simResults: { ...(prev.simResults ?? {}), [scenarioId]: status },
+    }));
+  }, []);
+
+  const resetSimResults = useCallback(() => {
+    setProgress((prev) => ({
+      ...prev,
+      simResults: {},
+    }));
+  }, []);
+
   const resetProgress = useCallback(() => {
     setProgress(DEFAULT_PROGRESS);
     try {
@@ -242,6 +258,8 @@ export function useAppState() {
     recordQuestionOutcome,
     toggleBookmark,
     recordExamResult,
+    recordSimResult,
+    resetSimResults,
     resetProgress,
   };
 }

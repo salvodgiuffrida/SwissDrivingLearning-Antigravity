@@ -8,6 +8,7 @@ export interface UiStrings {
     lessons: string;
     signs: string;
     scenarios: string;
+    simulator: string;
     quiz: string;
   };
   status: {
@@ -148,8 +149,9 @@ export const UI: Record<Lang, UiStrings> = {
       dashboard: 'Home',
       lessons: 'Theory',
       signs: 'Signs',
-      scenarios: 'Scenarios',
-      quiz: 'Quiz & Exam',
+      scenarios: 'Videos',
+      simulator: '3D Sim',
+      quiz: 'Quiz',
     },
     status: {
       offlineReady: 'Offline Ready',
@@ -177,8 +179,8 @@ export const UI: Record<Lang, UiStrings> = {
       noMistakesDesc: 'Zero mistakes queued — great job!',
       browseSigns: 'Road Signs & Flashcards',
       browseSignsDesc: '77 Swiss SSV signs with quick drill mode',
-      watchScenarios: 'Interactive Scenarios',
-      watchScenariosDesc: '8 animated traffic & signal diagrams',
+      watchScenarios: '3D Driving Simulator',
+      watchScenariosDesc: 'First-person Swiss cockpit · 15 live scenarios',
       topicProgress: 'Progress by Topic',
       recentExams: 'Recent Mock Exams',
       noExamsYet: 'No mock exams completed yet. Try a 20-question quick exam or full 50-question simulation.',
@@ -307,8 +309,9 @@ export const UI: Record<Lang, UiStrings> = {
       dashboard: 'Home',
       lessons: 'Teoria',
       signs: 'Segnali',
-      scenarios: 'Scenari',
-      quiz: 'Quiz & Esame',
+      scenarios: 'Video',
+      simulator: 'Sim 3D',
+      quiz: 'Quiz',
     },
     status: {
       offlineReady: 'Pronto Offline',
@@ -336,8 +339,8 @@ export const UI: Record<Lang, UiStrings> = {
       noMistakesDesc: 'Nessun errore in sospeso — ottimo lavoro!',
       browseSigns: 'Segnali & Flashcard',
       browseSignsDesc: '77 segnali svizzeri OSStr con modalità ripasso',
-      watchScenarios: 'Scenari Interattivi',
-      watchScenariosDesc: '8 diagrammi animati di traffico e semafori',
+      watchScenarios: 'Simulatore di Guida 3D',
+      watchScenariosDesc: 'Visuale conducente · 15 scenari svizzeri',
       topicProgress: 'Progresso per Argomento',
       recentExams: 'Esami Recenti',
       noExamsYet: 'Nessun esame simulato completato. Prova un esame rapido da 20 domande o la simulazione completa da 50.',
@@ -466,8 +469,9 @@ export const UI: Record<Lang, UiStrings> = {
       dashboard: 'Start',
       lessons: 'Theorie',
       signs: 'Signale',
-      scenarios: 'Szenarien',
-      quiz: 'Quiz & Prüfung',
+      scenarios: 'Videos',
+      simulator: '3D-Sim',
+      quiz: 'Quiz',
     },
     status: {
       offlineReady: 'Offline bereit',
@@ -495,8 +499,8 @@ export const UI: Record<Lang, UiStrings> = {
       noMistakesDesc: 'Keine offenen Fehler — super gemacht!',
       browseSigns: 'Signale & Lernkarten',
       browseSignsDesc: '77 Schweizer SSV-Signale mit Schnell-Drill',
-      watchScenarios: 'Interaktive Szenarien',
-      watchScenariosDesc: '8 animierte Verkehrs- & Lichtsignal-Szenarien',
+      watchScenarios: '3D-Fahrsimulator',
+      watchScenariosDesc: 'Cockpit-Perspektive · 15 CH-Szenarien',
       topicProgress: 'Fortschritt nach Thema',
       recentExams: 'Letzte Prüfungen',
       noExamsYet: 'Noch keine Prüfungssimulation absolviert. Starte eine 20-Fragen-Kurzprüfung oder die volle 50-Fragen-Prüfung.',

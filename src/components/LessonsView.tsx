@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Clock,
   AlertOctagon,
-  Film,
   BookOpen,
   Gauge,
   GitFork,
@@ -26,6 +25,7 @@ import { QUIZ_QUESTIONS } from '../data/questions';
 import { UI } from '../i18n/ui';
 import { SwissSignSvg } from './SwissSignSvg';
 import { ScenarioPlayer } from './ScenarioPlayer';
+import { LessonVideoPlayer } from './LessonVideoPlayer';
 
 interface LessonsViewProps {
   lang: Lang;
@@ -254,6 +254,9 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
         </div>
       </article>
 
+      {/* Offline Lesson Explainer Video */}
+      <LessonVideoPlayer topicId={lesson.id} lang={lang} />
+
       {/* Embedded Interactive Scenario */}
       {lesson.relatedScenario && (
         <div className="space-y-2">
@@ -263,15 +266,6 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
           <ScenarioPlayer scenarioId={lesson.relatedScenario} lang={lang} />
         </div>
       )}
-
-      {/* Future v2 Video Slot */}
-      <div className="flex items-start gap-3 rounded-2xl border border-dashed border-slate-300 bg-white/70 p-4 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
-        <Film className="h-5 w-5 shrink-0 text-slate-400" />
-        <div>
-          <div className="font-bold text-slate-800 dark:text-slate-200">{t.videoComingSoon}</div>
-          <p className="mt-0.5">{lesson.videoPlanned[lang]}</p>
-        </div>
-      </div>
 
       {/* Sign Quick-Inspect Modal */}
       {inspectedSign && (

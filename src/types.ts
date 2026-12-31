@@ -204,11 +204,12 @@ export interface UserProgress {
   mistakes: string[];
   bookmarks: string[];
   examHistory: ExamResult[];
+  simResults?: Record<string, 'passed' | 'failed'>;
   lastStudyDate: string | null;
   streakDays: number;
 }
 
-export type ActiveTab = 'dashboard' | 'lessons' | 'signs' | 'scenarios' | 'quiz';
+export type ActiveTab = 'dashboard' | 'lessons' | 'signs' | 'scenarios' | 'simulator' | 'quiz';
 
 export type QuizMode =
   | { type: 'menu' }

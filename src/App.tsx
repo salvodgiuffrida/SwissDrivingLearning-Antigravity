@@ -4,6 +4,7 @@ import {
   BookOpen,
   Signpost,
   PlayCircle,
+  Car,
   ClipboardCheck,
   Sun,
   Moon,
@@ -18,6 +19,7 @@ import { DashboardView } from './components/DashboardView';
 import { LessonsView } from './components/LessonsView';
 import { SignsView } from './components/SignsView';
 import { ScenariosView } from './components/ScenariosView';
+import { DriveSimulatorView } from './components/DriveSimulatorView';
 import { QuizView } from './components/QuizView';
 
 const LANGS: { code: Lang; label: string }[] = [
@@ -41,6 +43,8 @@ export default function App() {
     recordQuestionOutcome,
     toggleBookmark,
     recordExamResult,
+    recordSimResult,
+    resetSimResults,
     resetProgress,
   } = useAppState();
 
@@ -78,6 +82,7 @@ export default function App() {
     { id: 'lessons', label: t.nav.lessons, icon: BookOpen },
     { id: 'signs', label: t.nav.signs, icon: Signpost },
     { id: 'scenarios', label: t.nav.scenarios, icon: PlayCircle },
+    { id: 'simulator', label: t.nav.simulator, icon: Car },
     { id: 'quiz', label: t.nav.quiz, icon: ClipboardCheck },
   ];
 
@@ -118,7 +123,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => handleSwitchTab(item.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold transition cursor-pointer ${
                     active
                       ? 'bg-red-600 text-white shadow-xs'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
@@ -240,6 +245,15 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'simulator' && (
+          <DriveSimulatorView
+            lang={lang}
+            simResults={progress.simResults ?? {}}
+            onRecordSimResult={recordSimResult}
+            onResetSimResults={resetSimResults}
+          />
+        )}
+
         {activeTab === 'quiz' && (
           <QuizView
             lang={lang}
@@ -258,7 +272,7 @@ export default function App() {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden dark:border-slate-800 dark:bg-slate-950/95"
         aria-label="Mobile navigation"
       >
-        <div className="mx-auto grid max-w-md grid-cols-5">
+        <div className="mx-auto grid max-w-md grid-cols-6">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
