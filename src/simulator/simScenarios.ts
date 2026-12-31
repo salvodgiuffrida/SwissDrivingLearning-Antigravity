@@ -18,7 +18,11 @@ export type SimScenarioId =
   | 'alpine-postauto'
   | 'turn-left-tram-front'
   | 'turn-left-tram-behind'
-  | 'turn-right-tram-behind';
+  | 'turn-right-tram-behind'
+  | 'bus-lane'
+  | 'double-rail-crossing'
+  | 'pedestrian-zone'
+  | 'blind-crest-no-overtake';
 
 export type SimStatus = 'remaining' | 'passed' | 'failed';
 
@@ -635,6 +639,138 @@ export const SIM_SCENARIOS: SimScenarioDef[] = [
       en: 'Signal RIGHT (E), check your mirror & yield to the tram on the right rails from BEHIND before turning right!',
       it: 'Metti freccia DESTRA (E), controlla lo specchietto e lascia passare il tram da dietro sui binari di destra prima di svoltare!',
       de: 'Rechts blinken (E), Spiegel prüfen und Tram von hinten auf dem rechten Gleis passieren lassen, dann rechts abbiegen!',
+    },
+  },
+  {
+    id: 'bus-lane',
+    index: 18,
+    topic: 'vulnerable',
+    signId: 'mand-bus-lane',
+    legalRef: 'SSV Art. 34 (2.64)',
+    speedLimit: 50,
+    startZ: -5400,
+    endZ: -5700,
+    spawnX: -0.6,
+    spawnSpeedKmh: 36,
+    environment: 'town',
+    title: {
+      en: '19. Reserved Bus Lane (SSV 2.64)',
+      it: '19. Corsia Riservata Bus (OSStr 2.64)',
+      de: '19. Busfahrbahn (SSV 2.64)',
+    },
+    objective: {
+      en: 'The yellow right lane is a reserved BUS lane! Stay in the general lane (left of yellow line) and ≤ 50 km/h.',
+      it: 'La corsia gialla a destra è riservata ai BUS! Resta nella corsia generale (a sinistra della linea gialla) ≤ 50 km/h.',
+      de: 'Die gelbe Spur rechts ist eine Busfahrbahn! Bleibe links der gelben Linie und ≤ 50 km/h.',
+    },
+    passMsg: {
+      en: 'Clean city driving — respected the yellow Swiss BUS lane!',
+      it: 'Guida urbana impeccabile — corsia gialla BUS rispettata!',
+      de: 'Sauber gefahren — die gelbe Schweizer Busfahrbahn respektiert!',
+    },
+    defaultFailMsg: {
+      en: 'Entered the reserved yellow BUS lane (SSV 2.64) or exceeded 50 km/h!',
+      it: 'Hai invaso la corsia gialla BUS (2.64) o superato i 50 km/h!',
+      de: 'Gelbe Busfahrbahn (SSV 2.64) befahren oder 50 km/h überschritten!',
+    },
+  },
+  {
+    id: 'double-rail-crossing',
+    index: 19,
+    topic: 'signals',
+    signId: 'prio-double-st-andrews',
+    legalRef: 'SSV Art. 93 (3.23) · VRV Art. 24',
+    speedLimit: 50,
+    startZ: -5700,
+    endZ: -6000,
+    spawnX: 2.25,
+    spawnSpeedKmh: 38,
+    environment: 'town',
+    title: {
+      en: '20. Double-Track Railway (Second Train!)',
+      it: '20. Passaggio a Livello Doppio Binario (2° Treno!)',
+      de: '20. Doppeltes Andreaskreuz (Zweiter Zug!)',
+    },
+    objective: {
+      en: 'Double St. Andrew’s Cross! Stop before the tracks for Train 1 AND WAIT for the SECOND train from the right before crossing!',
+      it: 'Doppia croce! Fermati prima dei binari per il 1° treno E ATTENDI anche il SECONDO treno da destra prima di passare!',
+      de: 'Doppeltes Andreaskreuz! Vor den Gleisen halten — nach Zug 1 kommt sofort ein ZWEITER Zug von rechts!',
+    },
+    passMsg: {
+      en: 'Lifesaving patience! Waited for BOTH trains on the double-track crossing!',
+      it: 'Prudenza esemplare! Hai atteso ENTRAMBI i treni sul doppio binario!',
+      de: 'Lebensrettend! Auf BEIDE Züge am mehrspurigen Bahnübergang gewartet!',
+    },
+    defaultFailMsg: {
+      en: 'Crossed while red lights flashed or pulled out in front of the SECOND train!',
+      it: 'Hai attraversato con luci rosse o subito davanti al SECONDO treno!',
+      de: 'Bei rotem Blinklicht oder direkt vor dem ZWEITEN Zug über die Gleise gefahren!',
+    },
+  },
+  {
+    id: 'pedestrian-zone',
+    index: 20,
+    topic: 'vulnerable',
+    signId: 'prohib-pedestrian-zone',
+    legalRef: 'SSV Art. 22c (2.59.3)',
+    speedLimit: 30,
+    startZ: -6000,
+    endZ: -6300,
+    spawnX: 2.25,
+    spawnSpeedKmh: 28,
+    environment: 'town',
+    title: {
+      en: '21. Pedestrian Zone Bypass (SSV 2.59.3)',
+      it: '21. Divieto Zona Pedonale (OSStr 2.59.3)',
+      de: '21. Fussgängerzone umfahren (SSV 2.59.3)',
+    },
+    objective: {
+      en: 'Straight ahead is a Pedestrian Zone (NO cars)! Signal RIGHT (E) and turn RIGHT 90° onto the bypass street!',
+      it: 'Dritto inizia una Zona Pedonale (auto vietate)! Freccia DESTRA (E) e svolta a DESTRA di 90°!',
+      de: 'Geradeaus beginnt eine Fussgängerzone (Fahrverbot)! RECHTS blinken (E) und 90° RECHTS abbiegen!',
+    },
+    passMsg: {
+      en: 'Spot on! Stayed out of the Pedestrian Zone and signaled cleanly onto the bypass!',
+      it: 'Perfetto! Hai evitato la Zona Pedonale svoltando correttamente a destra!',
+      de: 'Top! Nicht in die Fussgängerzone eingefahren und sauber rechts abgebogen!',
+    },
+    defaultFailMsg: {
+      en: 'Drove into the Pedestrian Zone or turned right without signaling (E)!',
+      it: 'Sei entrato nella Zona Pedonale oppure hai svoltato senza freccia destra (E)!',
+      de: 'In die Fussgängerzone eingefahren oder ohne Rechtsblinker (E) abgebogen!',
+    },
+  },
+  {
+    id: 'blind-crest-no-overtake',
+    index: 21,
+    topic: 'maneuvers',
+    signId: 'prohib-no-overtaking',
+    legalRef: 'SVG Art. 35 Abs. 4 · SSV 6.01',
+    speedLimit: 80,
+    startZ: -6300,
+    endZ: -6600,
+    spawnX: 2.25,
+    spawnSpeedKmh: 50,
+    environment: 'town',
+    title: {
+      en: '22. Solid Line & Blind Crest (No Overtaking)',
+      it: '22. Linea Continua e Dosso Cieco (No Sorpasso)',
+      de: '22. Sicherheitslinie & Kuppe (Überholverbot)',
+    },
+    objective: {
+      en: 'Slow tractor ahead + solid Sicherheitslinie (6.01)! Stay behind in the right lane — DO NOT cross the solid line!',
+      it: 'Trattore lento davanti + linea continua (6.01)! Resta dietro nella corsia destra — NON sorpassare!',
+      de: 'Langsamer Traktor voraus + Sicherheitslinie (6.01)! Bleibe rechts dahinter — NICHT überholen!',
+    },
+    passMsg: {
+      en: 'Smart discipline! Respected the solid Sicherheitslinie while unseen oncoming traffic passed!',
+      it: 'Ottima disciplina! Hai rispettato la linea continua mentre sopraggiungeva traffico contrario!',
+      de: 'Vorbildlich! Sicherheitslinie respektiert, während unsichtbarer Gegenverkehr vorbeikam!',
+    },
+    defaultFailMsg: {
+      en: 'Crossed the solid Sicherheitslinie (6.01) or hit the tractor before the blind crest!',
+      it: 'Hai oltrepassato la linea continua (6.01) o urtato il trattore prima del dosso!',
+      de: 'Sicherheitslinie (6.01) überfahren oder Traktor vor der Kuppe berührt!',
     },
   },
 ];

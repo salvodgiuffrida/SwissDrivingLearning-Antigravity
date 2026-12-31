@@ -325,6 +325,14 @@ export class SwissDriveEngine {
   private tramTurnFront!: THREE.Group;
   private tramTurnBehindLeft!: THREE.Group;
   private tramTurnBehindRight!: THREE.Group;
+  // 4 Complete-Coverage Scenarios (19–22)
+  private busLaneBus!: THREE.Group;
+  private railTrain1!: THREE.Group;
+  private railTrain2!: THREE.Group;
+  private railFlashingLights!: [THREE.Mesh, THREE.Mesh];
+  private pedZoneWalker!: THREE.Group;
+  private slowTractor!: THREE.Group;
+  private crestOncomingCar!: THREE.Group;
 
   // Player vehicle state (true 2D bicycle-model turning!)
   private carX = 2.25;
@@ -560,6 +568,13 @@ export class SwissDriveEngine {
     this.tramTurnFront.position.set(-1.6, 0, -4765); // approaching from FRONT toward +Z
     this.tramTurnBehindLeft.position.set(-1.6, 0, -4820); // approaching from BEHIND toward -Z
     this.tramTurnBehindRight.position.set(3.35, 0, -5120); // approaching from BEHIND on right tracks toward -Z
+    // Scenarios 19–22 actors
+    this.busLaneBus.position.set(3.0, 0, -5445);
+    this.railTrain1.position.set(-32, 0, -5870);
+    this.railTrain2.position.set(54, 0, -5876);
+    this.pedZoneWalker.position.set(0.8, 0, -6182);
+    this.slowTractor.position.set(2.25, 0, -6375);
+    this.crestOncomingCar.position.set(-2.25, 0, -6585);
   }
 
   public startGrandTour() {
@@ -760,10 +775,10 @@ export class SwissDriveEngine {
       line.position.set(ex, 0.015, -totalLen / 2 + 80);
       this.scene.add(line);
     });
-    // Raised sidewalks in urban areas (0 to -2400 and -4500 to -5400)
+    // Raised sidewalks in urban areas (0 to -2400 and -4500 to -6300)
     [
       { zMid: -1200, len: 2400 },
-      { zMid: -4950, len: 900 },
+      { zMid: -5400, len: 1800 },
     ].forEach(({ zMid, len }) => {
       [-6.4, 6.4].forEach((sx) => {
         const sw = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, len), curbMat);
@@ -775,8 +790,14 @@ export class SwissDriveEngine {
 
     // Dashed white centerline dashes
     const dashGeo = new THREE.PlaneGeometry(0.16, 4.5);
-    for (let z = 0; z > -5420; z -= 11) {
-      if ((z < -600 && z > -900) || (z < -2520 && z > -2610) || z < -4500) continue;
+    for (let z = 0; z > -6620; z -= 11) {
+      if (
+        (z < -600 && z > -900) ||
+        (z < -2520 && z > -2610) ||
+        (z < -4500 && z > -5700) ||
+        (z < -6150 && z > -6535)
+      )
+        continue;
       const d = new THREE.Mesh(dashGeo, edgeMat);
       d.rotation.x = -Math.PI / 2;
       d.position.set(0, 0.016, z);
@@ -792,13 +813,15 @@ export class SwissDriveEngine {
     ];
     const roofColors = [0x991b1b, 0x7c2d12, 0x334155, 0x881337];
 
-    for (let z = -30; z > -5380; z -= 28) {
+    for (let z = -30; z > -6580; z -= 28) {
       if (z < -2745 && z > -2965) continue; // skip inside tunnel
-      // Skip directly across new side-street junctions
+      // Skip directly across side-street junctions & rail crossing
       if (
         Math.abs(z - -4655) < 18 ||
         Math.abs(z - -4955) < 18 ||
         Math.abs(z - -5255) < 18 ||
+        Math.abs(z - -5873) < 18 ||
+        Math.abs(z - -6155) < 18 ||
         Math.abs(z - -1065) < 16 ||
         Math.abs(z - -1360) < 16 ||
         Math.abs(z - -2266) < 16
@@ -816,7 +839,7 @@ export class SwissDriveEngine {
         this.scene.add(tr);
       }
 
-      if ((z > -2450 || z < -4510) && Math.abs(z) % 56 < 28) {
+      if ((z > -2450 || (z < -4510 && z > -6260)) && Math.abs(z) % 56 < 28) {
         const fi = Math.abs(z) % facades.length;
         [-14.2, 14.2].forEach((hx) => {
           const house = buildRealisticSwissHouse(facades[fi], roofColors[fi]);
@@ -1080,6 +1103,127 @@ export class SwissDriveEngine {
     this.addTramTurnCorridor(-5100, -5400, 3.35, -5255, 'right', asphaltMat);
     this.tramTurnBehindRight = buildRealisticVehicle(0x0369a1, 'tram');
     this.scene.add(this.tramTurnBehindRight);
+
+    // === SCENARIO 19: Reserved Swiss Bus Lane (-5400 -> -5700) ===
+    this.addSignPost(5.4, -5435, 'BUS', 'blue');
+    this.addSignPost(5.4, -5565, 'BUS', 'blue');
+    // Solid yellow Swiss bus-lane divider line at x = 1.35 + tinted right bus lane
+    const busLine = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 285), yellowMat);
+    busLine.rotation.x = -Math.PI / 2;
+    busLine.position.set(1.35, 0.02, -5550);
+    this.scene.add(busLine);
+    const busSurface = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.2, 285),
+      new THREE.MeshStandardMaterial({ color: 0x3b2f1e, roughness: 0.88 })
+    );
+    busSurface.rotation.x = -Math.PI / 2;
+    busSurface.position.set(3.05, 0.012, -5550);
+    this.scene.add(busSurface);
+    // Painted yellow BUS lane chevrons every 45m
+    for (let bz = -5460; bz >= -5650; bz -= 48) {
+      const bar = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.45), yellowMat);
+      bar.rotation.x = -Math.PI / 2;
+      bar.position.set(3.05, 0.022, bz);
+      this.scene.add(bar);
+    }
+    this.busLaneBus = buildRealisticVehicle(0xeab308, 'postauto');
+    this.scene.add(this.busLaneBus);
+
+    // === SCENARIO 20: Double-Track Railway & Approach Markers (-5700 -> -6000) ===
+    // 3 / 2 / 1 railway approach distance posts
+    this.addSignPost(5.4, -5745, '///', 'white');
+    this.addSignPost(5.4, -5790, '//', 'white');
+    this.addSignPost(5.4, -5835, '/', 'white');
+    this.addSignPost(5.4, -5858, '✕✕', 'stop');
+    // Stop bar before tracks
+    const railStopBar = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.55), edgeMat);
+    railStopBar.rotation.x = -Math.PI / 2;
+    railStopBar.position.set(2.25, 0.022, -5861);
+    this.scene.add(railStopBar);
+    // TWO parallel steel tracks!
+    [-5869.1, -5870.9, -5875.1, -5876.9].forEach((rz) => {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(90, 0.06, 0.14), railMat);
+      rail.position.set(0, 0.03, rz);
+      this.scene.add(rail);
+    });
+    // Twin red flashing railway crossing warning lamps
+    const rlPole = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.09, 0.09, 3.6, 8),
+      new THREE.MeshStandardMaterial({ color: 0x334155 })
+    );
+    rlPole.position.set(5.0, 1.8, -5862);
+    this.scene.add(rlPole);
+    const makeRailBulb = (xOff: number) => {
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 12, 12),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.1 })
+      );
+      m.position.set(5.0 + xOff, 3.35, -5861.7);
+      this.scene.add(m);
+      return m;
+    };
+    this.railFlashingLights = [makeRailBulb(-0.36), makeRailBulb(0.36)];
+    this.railTrain1 = buildRealisticVehicle(0xdc2626, 'tram');
+    this.railTrain1.rotation.y = -Math.PI / 2; // left -> right
+    this.scene.add(this.railTrain1);
+    this.railTrain2 = buildRealisticVehicle(0x0284c7, 'tram');
+    this.railTrain2.rotation.y = Math.PI / 2; // right -> left (SECOND train!)
+    this.scene.add(this.railTrain2);
+
+    // === SCENARIO 21: Pedestrian Zone Bypass (-6000 -> -6300) ===
+    this.addSignPost(5.4, -6135, 'ZONE', 'zone');
+    this.addSignPost(0, -6166, '🚶', 'blue');
+    // Cobblestone Pedestrian Zone straight ahead past z = -6165 + stone bollards
+    const pedZoneCobble = new THREE.Mesh(
+      new THREE.PlaneGeometry(10.0, 130),
+      new THREE.MeshStandardMaterial({ map: cobbleTex, roughness: 0.92 })
+    );
+    pedZoneCobble.rotation.x = -Math.PI / 2;
+    pedZoneCobble.position.set(0, 0.014, -6230);
+    this.scene.add(pedZoneCobble);
+    [-3.2, -1.1, 1.1, 3.2].forEach((bx) => {
+      const bollard = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.22, 0.95, 10),
+        new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.7 })
+      );
+      bollard.position.set(bx, 0.47, -6169);
+      this.scene.add(bollard);
+    });
+    this.pedZoneWalker = buildPedestrian(0xa855f7);
+    this.scene.add(this.pedZoneWalker);
+    // Right bypass street at z = -6155 + glowing cyan right-turn dots
+    const bypassStreet = new THREE.Mesh(new THREE.PlaneGeometry(38, 10.5), asphaltMat);
+    bypassStreet.rotation.x = -Math.PI / 2;
+    bypassStreet.position.set(21, 0.008, -6155);
+    this.scene.add(bypassStreet);
+    const bypassDotMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 });
+    [
+      [2.1, -6148],
+      [3.6, -6151],
+      [6.2, -6155],
+      [10.5, -6155],
+      [15.0, -6155],
+    ].forEach(([ax, az]) => {
+      const dot = new THREE.Mesh(new THREE.CircleGeometry(0.65, 16), bypassDotMat);
+      dot.rotation.x = -Math.PI / 2;
+      dot.position.set(ax, 0.028, az);
+      this.scene.add(dot);
+    });
+
+    // === SCENARIO 22: Solid Line (Sicherheitslinie 6.01) & Blind Crest (-6300 -> -6600) ===
+    this.addSignPost(5.4, -6340, 'NO', 'speed');
+    this.addSignPost(5.4, -6352, '80', 'speed');
+    // Solid continuous white Sicherheitslinie (SSV 6.01) from -6350 to -6535!
+    const solidCenter = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 195), edgeMat);
+    solidCenter.rotation.x = -Math.PI / 2;
+    solidCenter.position.set(0, 0.02, -6445);
+    this.scene.add(solidCenter);
+    // Slow green farm tractor in right lane + unseen oncoming red car in left lane!
+    this.slowTractor = buildRealisticVehicle(0x16a34a, 'car');
+    this.scene.add(this.slowTractor);
+    this.crestOncomingCar = buildRealisticVehicle(0xdc2626, 'car');
+    this.crestOncomingCar.rotation.y = Math.PI;
+    this.scene.add(this.crestOncomingCar);
   }
 
   private resolveScenario(sc: SimScenarioDef, status: 'passed' | 'failed', customMsg?: string) {
@@ -1102,7 +1246,8 @@ export class SwissDriveEngine {
     return (
       id === 'turn-left-tram-front' ||
       id === 'turn-left-tram-behind' ||
-      id === 'turn-right-tram-behind'
+      id === 'turn-right-tram-behind' ||
+      id === 'pedestrian-zone'
     );
   }
 
@@ -1159,21 +1304,22 @@ export class SwissDriveEngine {
     this.carX -= Math.sin(this.carYaw) * this.speedMs * dirSign * dt;
     this.carZ -= Math.cos(this.carYaw) * this.speedMs * dirSign * dt;
 
-    // Dynamic road boundaries (open up into the intersecting side streets at Scenarios 16, 17, 18 & Alpine bay!)
+    // Dynamic road boundaries (open up into the intersecting side streets at Scenarios 16, 17, 18, 21 & Alpine bay!)
     const inAlpineBayZ = this.carZ < -4335 && this.carZ > -4395;
     const inLeftTurn16 = this.carZ < -4646 && this.carZ > -4666;
     const inLeftTurn17 = this.carZ < -4946 && this.carZ > -4966;
     const inRightTurn18 = this.carZ < -5246 && this.carZ > -5266;
+    const inRightTurn21 = this.carZ < -6146 && this.carZ > -6166;
 
     const minLeftX = inLeftTurn16 || inLeftTurn17 ? -26 : -4.1;
-    const maxRightX = inRightTurn18 ? 26 : inAlpineBayZ ? 5.9 : 4.1;
+    const maxRightX = inRightTurn18 || inRightTurn21 ? 26 : inAlpineBayZ ? 5.9 : 4.1;
     if (this.carX < minLeftX) {
       this.carX = minLeftX;
       if (this.carYaw > 0 && !inLeftTurn16 && !inLeftTurn17) this.carYaw *= 0.5;
     }
     if (this.carX > maxRightX) {
       this.carX = maxRightX;
-      if (this.carYaw < 0 && !inRightTurn18) this.carYaw *= 0.5;
+      if (this.carYaw < 0 && !inRightTurn18 && !inRightTurn21) this.carYaw *= 0.5;
     }
 
     // 3. Determine active scenario
@@ -1268,7 +1414,7 @@ export class SwissDriveEngine {
       }
     }
 
-    if (this.mode === 'tour' && this.carZ <= -5385 && !this.finishedTour) {
+    if (this.mode === 'tour' && this.carZ <= -(SIM_SCENARIOS.length * 300 - 15) && !this.finishedTour) {
       this.finishedTour = true;
       this.speedMs = 0;
     }
@@ -1580,6 +1726,92 @@ export class SwissDriveEngine {
         }
         break;
       }
+
+      // === SCENARIO 19: Reserved Swiss Bus Lane (SSV 2.64) ===
+      case 'bus-lane': {
+        if (this.carZ < -5420 && this.busLaneBus.position.z > -5710) {
+          this.busLaneBus.position.z -= 11.5 * dt;
+        }
+        // Fail if driving into the yellow BUS lane (carX > 1.35) or speeding > 54.5 km/h
+        if (this.carZ < -5440 && this.carZ > -5680 && (this.carX > 1.35 || kmh > 54.5)) {
+          this.resolveScenario(sc, 'failed');
+        }
+        if (this.carZ <= -5680 && !st.resolved) {
+          this.resolveScenario(sc, 'passed');
+        }
+        break;
+      }
+
+      // === SCENARIO 20: Double-Track Railway & Second Train (SSV 3.23) ===
+      case 'double-rail-crossing': {
+        if (this.carZ < -5760) {
+          if (this.railTrain1.position.x < 38) this.railTrain1.position.x += 12.0 * dt;
+          if (this.railTrain2.position.x > -38) this.railTrain2.position.x -= 11.5 * dt;
+          if (!st.tramBellPlayed) {
+            st.tramBellPlayed = true;
+            this.audio.playTramBell();
+          }
+        }
+        const trainsActive =
+          (this.railTrain1.position.x > -24 && this.railTrain1.position.x < 24) ||
+          (this.railTrain2.position.x > -24 && this.railTrain2.position.x < 26);
+
+        // Alternating flashing red lights while trains are active
+        const alt = Math.sin(performance.now() * 0.015) > 0;
+        (this.railFlashingLights[0].material as THREE.MeshStandardMaterial).emissiveIntensity =
+          trainsActive && alt ? 3.5 : 0.08;
+        (this.railFlashingLights[1].material as THREE.MeshStandardMaterial).emissiveIntensity =
+          trainsActive && !alt ? 3.5 : 0.08;
+
+        if (this.carZ < -5864 && this.carZ > -5882 && trainsActive) {
+          this.resolveScenario(sc, 'failed');
+        }
+        if (this.carZ <= -5945 && !st.resolved) {
+          this.resolveScenario(sc, 'passed');
+        }
+        break;
+      }
+
+      // === SCENARIO 21: Pedestrian Zone Bypass (SSV 2.59.3) ===
+      case 'pedestrian-zone': {
+        // Gentle strolling pedestrian inside the zone
+        this.pedZoneWalker.position.x = Math.sin(performance.now() * 0.0012) * 2.4;
+        if (this.blinkRight && this.carZ < -6075) st.signaledForTurn = true;
+        // Fail if driving straight past bollards into the Pedestrian Zone!
+        if (this.carZ < -6168 && !st.resolved) {
+          this.resolveScenario(sc, 'failed');
+        }
+        // Pass when safely turned RIGHT onto the bypass street with right blinker!
+        if (this.carX > 6.5 && !st.resolved) {
+          this.resolveScenario(sc, st.signaledForTurn ? 'passed' : 'failed');
+        }
+        break;
+      }
+
+      // === SCENARIO 22: Solid Line (Sicherheitslinie 6.01) & Blind Crest ===
+      case 'blind-crest-no-overtake': {
+        if (this.carZ < -6315 && this.slowTractor.position.z > -6610) {
+          this.slowTractor.position.z -= 7.8 * dt; // ~28 km/h tractor
+        }
+        if (this.carZ < -6345 && this.crestOncomingCar.position.z < -6310) {
+          this.crestOncomingCar.position.z += 16.5 * dt; // fast oncoming car!
+        }
+        // Fail if crossing the solid Sicherheitslinie (carX < 0.25) while in solid-line zone!
+        if (this.carZ < -6355 && this.carZ > -6535 && this.carX < 0.25) {
+          this.resolveScenario(sc, 'failed');
+        }
+        // Fail if colliding with tractor
+        if (
+          Math.abs(this.carZ - this.slowTractor.position.z) < 4.5 &&
+          Math.abs(this.carX - this.slowTractor.position.x) < 1.8
+        ) {
+          this.resolveScenario(sc, 'failed');
+        }
+        if (this.carZ <= -6565 && !st.resolved) {
+          this.resolveScenario(sc, 'passed');
+        }
+        break;
+      }
     }
   }
 
@@ -1614,7 +1846,7 @@ export class SwissDriveEngine {
     const turnHint: 'left' | 'right' | null =
       sc.id === 'turn-left-tram-front' || sc.id === 'turn-left-tram-behind'
         ? 'left'
-        : sc.id === 'turn-right-tram-behind'
+        : sc.id === 'turn-right-tram-behind' || sc.id === 'pedestrian-zone'
           ? 'right'
           : null;
 
@@ -1626,7 +1858,9 @@ export class SwissDriveEngine {
           ? Math.max(0, Math.round(this.carZ - -4955))
           : sc.id === 'turn-right-tram-behind'
             ? Math.max(0, Math.round(this.carZ - -5255))
-            : Math.max(0, Math.round(this.carZ - sc.endZ));
+            : sc.id === 'pedestrian-zone'
+              ? Math.max(0, Math.round(this.carZ - -6155))
+              : Math.max(0, Math.round(this.carZ - sc.endZ));
 
     this.callbacks.onTelemetry({
       speedKmh: Math.round(this.speedMs * 3.6),

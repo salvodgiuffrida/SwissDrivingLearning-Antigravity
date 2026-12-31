@@ -98,7 +98,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
       pool = shuffle(QUIZ_QUESTIONS.filter((q) => progress.bookmarks.includes(q.id)));
     } else if (mode.type === 'exam') {
       pool = shuffle(QUIZ_QUESTIONS).slice(0, Math.min(mode.questionCount, QUIZ_QUESTIONS.length));
-      setRemainingSec(mode.questionCount === 50 ? 45 * 60 : 18 * 60);
+      setRemainingSec(mode.questionCount === 20 ? 18 * 60 : 45 * 60);
     }
 
     setSessionQuestions(pool);
@@ -140,7 +140,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
       const maxPoints = sessionQuestions.length * 3;
       const earnedPoints = correctQuestions * 3;
       const errorPoints = maxPoints - earnedPoints;
-      const maxAllowedErrors = Math.floor(maxPoints * 0.1);
+      const maxAllowedErrors =
+        sessionQuestions.length === 55 ? 17 : Math.floor(maxPoints * 0.1);
       const result: ExamResult = {
         id: `exam-${Date.now()}`,
         dateIso: new Date().toISOString(),
@@ -175,7 +176,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
     const maxPoints = total * 3;
     const earnedPoints = correct * 3;
     const errorPoints = maxPoints - earnedPoints;
-    const maxAllowedErrors = Math.floor(maxPoints * 0.1);
+    const maxAllowedErrors = total === 55 ? 17 : Math.floor(maxPoints * 0.1);
     return {
       total,
       correct,
@@ -196,23 +197,43 @@ export const QuizView: React.FC<QuizViewProps> = ({
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{t.subtitle}</p>
         </div>
 
-        {/* Official Exam + Quick Exam */}
-        <div className="grid gap-4 md:grid-cols-2">
+        {/* Official 2027 55-Q Exam + Classic 50-Q Exam + Quick Exam */}
+        <div className="grid gap-4 md:grid-cols-3">
           <button
             type="button"
-            onClick={() => onChangeMode({ type: 'exam', questionCount: 50 })}
+            onClick={() => onChangeMode({ type: 'exam', questionCount: 55 })}
             className="flex flex-col justify-between rounded-3xl border border-red-200 bg-gradient-to-br from-red-600 to-red-700 p-6 text-left text-white shadow-sm transition hover:shadow-md cursor-pointer dark:border-red-900"
           >
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
                 <ClipboardCheck className="h-4 w-4" />
-                asa CH Format
+                asa 2027
               </span>
               <span className="text-xs font-bold opacity-85">45 min</span>
             </div>
             <div className="mt-5">
-              <h2 className="text-xl font-black">{t.officialExam}</h2>
+              <h2 className="text-lg font-black">{t.officialExam}</h2>
               <p className="mt-1 text-xs leading-relaxed text-red-100">{t.officialExamDesc}</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onChangeMode({ type: 'exam', questionCount: 50 })}
+            className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 text-left shadow-xs transition hover:border-red-300 hover:shadow-md cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:hover:border-red-800"
+          >
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-800 dark:bg-red-950 dark:text-red-300">
+                <ClipboardCheck className="h-4 w-4" />
+                asa Classic
+              </span>
+              <span className="text-xs font-bold text-slate-400">45 min</span>
+            </div>
+            <div className="mt-5">
+              <h2 className="text-lg font-black text-slate-900 dark:text-white">{t.classicExam}</h2>
+              <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                {t.classicExamDesc}
+              </p>
             </div>
           </button>
 
@@ -229,7 +250,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               <span className="text-xs font-bold text-slate-400">18 min</span>
             </div>
             <div className="mt-5">
-              <h2 className="text-xl font-black text-slate-900 dark:text-white">{t.quickExam}</h2>
+              <h2 className="text-lg font-black text-slate-900 dark:text-white">{t.quickExam}</h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                 {t.quickExamDesc}
               </p>

@@ -1,5 +1,6 @@
 import type { RoadSign } from '../types';
 import { EXTRA_ROAD_SIGNS } from './signsExtra';
+import { COMPLETE_ROAD_SIGNS } from './signsComplete';
 
 const CORE_ROAD_SIGNS: RoadSign[] = [
   // === WARNING SIGNS (1.xx) ===
@@ -1053,7 +1054,11 @@ const CORE_ROAD_SIGNS: RoadSign[] = [
   },
 ];
 
-export const ROAD_SIGNS: RoadSign[] = [...CORE_ROAD_SIGNS, ...EXTRA_ROAD_SIGNS];
+export const ROAD_SIGNS: RoadSign[] = [
+  ...CORE_ROAD_SIGNS,
+  ...EXTRA_ROAD_SIGNS,
+  ...COMPLETE_ROAD_SIGNS,
+];
 
 export const SIGN_MAP = Object.fromEntries(ROAD_SIGNS.map((s) => [s.id, s])) as Record<
   RoadSign['id'],

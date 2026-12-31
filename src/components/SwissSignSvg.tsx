@@ -921,6 +921,372 @@ export const SwissSignSvg: React.FC<SwissSignSvgProps> = ({ signId, className = 
             <polygon points="76,68 60,58 60,78" fill={YELLOW} />
           </>
         );
+
+      // === COMPLETE COVERAGE SIGNS (33 Official SSV Additions) ===
+      case 'warning-curve-left':
+        return (
+          <TriangleFrame>
+            <path d="M56 76 L56 60 Q56 52 46 46 L41 43" fill="none" stroke={INK} strokeWidth="6.5" strokeLinecap="round" />
+            <polygon points="35,40 47,38 42,49" fill={INK} />
+          </TriangleFrame>
+        );
+      case 'warning-double-curve-right':
+        return (
+          <TriangleFrame>
+            <path d="M44 76 L44 67 Q44 61 54 57 Q60 54 56 47 L52 42" fill="none" stroke={INK} strokeWidth="5.8" strokeLinecap="round" />
+            <polygon points="48,37 59,41 49,49" fill={INK} />
+          </TriangleFrame>
+        );
+      case 'warning-narrows-right':
+        return (
+          <TriangleFrame>
+            <path d="M41 76 L41 44" stroke={INK} strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M62 76 L62 63 L55 54 L55 44" fill="none" stroke={INK} strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          </TriangleFrame>
+        );
+      case 'warning-gravel':
+        return (
+          <TriangleFrame>
+            {/* Car rear tilted on right + flying gravel specks to left */}
+            <rect x="48" y="54" width="22" height="12" rx="3" fill={INK} />
+            <rect x="52" y="48" width="14" height="7" rx="2" fill={INK} />
+            <rect x="50" y="66" width="5" height="6" rx="1" fill={INK} />
+            <rect x="63" y="66" width="5" height="6" rx="1" fill={INK} />
+            <circle cx="42" cy="70" r="2.2" fill={INK} />
+            <circle cx="37" cy="65" r="2" fill={INK} />
+            <circle cx="43" cy="61" r="1.8" fill={INK} />
+            <circle cx="34" cy="58" r="2" fill={INK} />
+            <circle cx="40" cy="53" r="1.8" fill={INK} />
+          </TriangleFrame>
+        );
+      case 'warning-rail-markers':
+        return (
+          <>
+            {/* Classic right-roadside 3-bar railway approach marker (stripes slope down toward carriageway!) */}
+            <rect x="30" y="8" width="40" height="84" rx="4" fill={WHITE} stroke={INK} strokeWidth="3.5" />
+            <polygon points="68,18 32,34 32,44 68,28" fill={RED} />
+            <polygon points="68,40 32,56 32,66 68,50" fill={RED} />
+            <polygon points="68,62 32,78 32,88 68,72" fill={RED} />
+          </>
+        );
+      case 'warning-livestock':
+        return (
+          <TriangleFrame>
+            {/* Stylized cow silhouette (SSV 1.25) */}
+            <rect x="38" y="55" width="24" height="11" rx="3" fill={INK} />
+            <path d="M38 56 L32 52 L30 57 L36 61 Z" fill={INK} />
+            <path d="M33 52 L31 48 M36 52 L36 48" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M40 66 L39 76 M45 66 L45 76 M55 66 L55 76 M60 66 L61 76" stroke={INK} strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M62 57 L66 64" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
+          </TriangleFrame>
+        );
+      case 'warning-aircraft':
+        return (
+          <TriangleFrame>
+            {/* Airplane banking diagonally (SSV 1.28) */}
+            <g transform="translate(50,62) rotate(-25)">
+              <path d="M-16 0 L15 0 M-2 -14 L3 0 L-2 14 M-13 -6 L-9 0 L-13 6" stroke={INK} strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            </g>
+          </TriangleFrame>
+        );
+      case 'warning-crosswind':
+        return (
+          <TriangleFrame>
+            {/* Pole + striped windsock (SSV 1.29) */}
+            <line x1="36" y1="42" x2="36" y2="77" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
+            <polygon points="37,44 66,49 64,57 37,56" fill={RED} stroke={INK} strokeWidth="1.5" />
+            <rect x="44" y="46" width="5" height="9" fill={WHITE} />
+            <rect x="54" y="48" width="5" height="8" fill={WHITE} />
+          </TriangleFrame>
+        );
+      case 'prohib-no-mopeds':
+        return (
+          <ProhibCircle>
+            <circle cx="34" cy="60" r="8" fill="none" stroke={INK} strokeWidth="3.5" />
+            <circle cx="66" cy="60" r="8" fill="none" stroke={INK} strokeWidth="3.5" />
+            <path d="M34 60 L46 47 L60 47 L66 60 M46 47 L42 39 L49 39 M55 47 L59 38" fill="none" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
+            <rect x="43" y="54" width="12" height="6" rx="2" fill={INK} />
+          </ProhibCircle>
+        );
+      case 'prohib-no-trailers':
+        return (
+          <ProhibCircle>
+            {/* Single-axle trailer with drawbar (SSV 2.08) */}
+            <rect x="38" y="37" width="32" height="19" rx="2" fill={INK} />
+            <path d="M38 52 L24 52" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+            <circle cx="54" cy="60" r="6.5" fill={INK} />
+            <circle cx="54" cy="60" r="2.5" fill={WHITE} />
+          </ProhibCircle>
+        );
+      case 'prohib-water-pollutants':
+        return (
+          <ProhibCircle>
+            {/* Orange tank truck above blue water waves (SSV 2.11) */}
+            <rect x="32" y="30" width="36" height="18" rx="4" fill="#F97316" stroke={INK} strokeWidth="2.5" />
+            <rect x="36" y="48" width="28" height="6" fill={INK} />
+            <rect x="38" y="54" width="6" height="5" fill={INK} />
+            <rect x="56" y="54" width="6" height="5" fill={INK} />
+            <path d="M24 66 Q32 61 40 66 T56 66 T76 66" fill="none" stroke={BLUE} strokeWidth="3.5" strokeLinecap="round" />
+            <path d="M26 73 Q34 68 42 73 T58 73 T74 73" fill="none" stroke={BLUE} strokeWidth="3.5" strokeLinecap="round" />
+          </ProhibCircle>
+        );
+      case 'prohib-max-axle-weight':
+        return (
+          <ProhibCircle>
+            <text x="50" y="50" textAnchor="middle" fontSize="22" fontWeight="900" fill={INK}>
+              2 t
+            </text>
+            <line x1="30" y1="64" x2="70" y2="64" stroke={INK} strokeWidth="4" />
+            <rect x="27" y="56" width="7" height="15" rx="2" fill={INK} />
+            <rect x="66" y="56" width="7" height="15" rx="2" fill={INK} />
+          </ProhibCircle>
+        );
+      case 'prohib-max-width':
+        return (
+          <ProhibCircle>
+            <polygon points="14,50 25,42 25,58" fill={INK} />
+            <polygon points="86,50 75,42 75,58" fill={INK} />
+            <text x="50" y="57" textAnchor="middle" fontSize="20" fontWeight="900" fill={INK}>
+              2.0 m
+            </text>
+          </ProhibCircle>
+        );
+      case 'prohib-max-length':
+        return (
+          <ProhibCircle>
+            <rect x="24" y="34" width="38" height="16" rx="2" fill={INK} />
+            <path d="M62 39 L73 39 L76 45 L76 50 L62 50 Z" fill={INK} />
+            <circle cx="33" cy="52" r="4.2" fill={INK} />
+            <circle cx="67" cy="52" r="4.2" fill={INK} />
+            <text x="50" y="72" textAnchor="middle" fontSize="16" fontWeight="900" fill={INK}>
+              10 m
+            </text>
+          </ProhibCircle>
+        );
+      case 'prohib-no-right-turn':
+        return (
+          <ProhibCircle>
+            <path d="M38 72 L38 48 Q38 38 50 38 L62 38" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+            <polygon points="72,38 58,29 58,47" fill={INK} />
+            <line x1="20" y1="20" x2="80" y2="80" stroke={RED} strokeWidth="8" />
+          </ProhibCircle>
+        );
+      case 'prohib-end-speed-50':
+        return (
+          <>
+            <circle cx="50" cy="50" r="44" fill={WHITE} stroke={INK} strokeWidth="3.5" />
+            <text x="50" y="61" textAnchor="middle" fontSize="34" fontWeight="900" fill="#94A3B8">
+              50
+            </text>
+            <g stroke={INK} strokeWidth="3.2">
+              <line x1="21" y1="73" x2="73" y2="21" />
+              <line x1="27" y1="79" x2="79" y2="27" />
+              <line x1="17" y1="67" x2="67" y2="17" />
+            </g>
+          </>
+        );
+      case 'prohib-pedestrian-zone':
+        return (
+          <>
+            {/* Official Swiss SSV 2.59.3: White rectangle, ZONE on top, blue footpath circle inside */}
+            <rect x="10" y="6" width="80" height="88" rx="6" fill={WHITE} stroke={INK} strokeWidth="3.5" />
+            <text x="50" y="24" textAnchor="middle" fontSize="14" fontWeight="900" fill={INK} letterSpacing="1.2">
+              ZONE
+            </text>
+            <circle cx="50" cy="59" r="26" fill={BLUE} />
+            <circle cx="44" cy="46" r="3.6" fill={WHITE} />
+            <path d="M44 51 L44 63 L39 74 M44 63 L49 74 M38 57 L52 55" stroke={WHITE} strokeWidth="3.2" strokeLinecap="round" />
+            <circle cx="58" cy="52" r="2.9" fill={WHITE} />
+            <path d="M58 56 L58 65 L54 74 M58 65 L62 74 M52 59 L63 60" stroke={WHITE} strokeWidth="2.6" strokeLinecap="round" />
+          </>
+        );
+      case 'mand-separated-cycle-foot':
+        return (
+          <BlueCircle>
+            {/* Vertical separator line = SSV 2.63 separated paths */}
+            <line x1="50" y1="14" x2="50" y2="86" stroke={WHITE} strokeWidth="3.5" />
+            {/* Left: Bicycle */}
+            <circle cx="24" cy="58" r="6.5" fill="none" stroke={WHITE} strokeWidth="2.6" />
+            <circle cx="40" cy="58" r="6.5" fill="none" stroke={WHITE} strokeWidth="2.6" />
+            <path d="M24 58 L31 46 L39 46 L40 58 M31 46 L33 58" fill="none" stroke={WHITE} strokeWidth="2.5" strokeLinecap="round" />
+            {/* Right: Pedestrian */}
+            <circle cx="67" cy="36" r="4.5" fill={WHITE} />
+            <path d="M67 42 L67 57 L60 72 M67 57 L74 72 M59 49 L75 49" stroke={WHITE} strokeWidth="3.8" strokeLinecap="round" />
+          </BlueCircle>
+        );
+      case 'mand-bus-lane':
+        return (
+          <BlueCircle>
+            {/* Front view of Swiss bus (SSV 2.64) */}
+            <rect x="30" y="25" width="40" height="44" rx="6" fill={WHITE} />
+            <rect x="34" y="31" width="32" height="17" rx="2" fill={BLUE} />
+            <circle cx="38" cy="58" r="3.2" fill={BLUE} />
+            <circle cx="62" cy="58" r="3.2" fill={BLUE} />
+            <rect x="34" y="69" width="7" height="7" rx="1.5" fill={WHITE} />
+            <rect x="59" y="69" width="7" height="7" rx="1.5" fill={WHITE} />
+          </BlueCircle>
+        );
+      case 'prio-double-st-andrews':
+        return (
+          <>
+            {/* Double St. Andrew's Cross (SSV 3.23) — extra chevron at bottom */}
+            <path d="M18 16 L82 64 M82 16 L18 64" stroke={RED} strokeWidth="14" strokeLinecap="butt" />
+            <path d="M24 20.5 L76 59.5 M76 20.5 L24 59.5" stroke={WHITE} strokeWidth="7.5" strokeLinecap="butt" />
+            <path d="M18 70 L50 52 L82 70" fill="none" stroke={RED} strokeWidth="12" strokeLinejoin="miter" />
+            <path d="M23 67.5 L50 52 L77 67.5" fill="none" stroke={WHITE} strokeWidth="6" strokeLinejoin="miter" />
+          </>
+        );
+      case 'info-end-mountain-post':
+        return (
+          <RectSign bg={BLUE}>
+            {/* Yellow Swiss Posthorn crossed by red diagonal slash (SSV 4.06) */}
+            <path d="M24 52 C32 45 45 48 56 44 L73 36 L73 60 L56 54 C46 53 33 58 24 52 Z" fill={YELLOW} />
+            <circle cx="48" cy="58" r="9" fill="none" stroke={YELLOW} strokeWidth="4.5" />
+            <line x1="16" y1="84" x2="84" y2="16" stroke={RED} strokeWidth="8.5" />
+          </RectSign>
+        );
+      case 'info-hospital':
+        return (
+          <RectSign bg={BLUE}>
+            {/* Official Swiss SSV 4.14 (white H) + 5.56 small emergency red cross badge */}
+            <text x="44" y="69" textAnchor="middle" fontSize="54" fontWeight="900" fill={WHITE}>
+              H
+            </text>
+            <rect x="65" y="20" width="16" height="16" rx="2.5" fill={WHITE} />
+            <rect x="71" y="22.5" width="4" height="11" fill={RED} />
+            <rect x="67.5" y="26" width="11" height="4" fill={RED} />
+          </RectSign>
+        );
+      case 'info-paid-parking':
+        return (
+          <RectSign bg={BLUE}>
+            <text x="42" y="64" textAnchor="middle" fontSize="48" fontWeight="900" fill={WHITE}>
+              P
+            </text>
+            {/* Parking meter silhouette on right */}
+            <rect x="65" y="34" width="11" height="16" rx="5" fill={WHITE} />
+            <rect x="68" y="38" width="5" height="5" rx="1" fill={BLUE} />
+            <rect x="69" y="50" width="3.5" height="22" fill={WHITE} />
+          </RectSign>
+        );
+      case 'info-parking-garage':
+        return (
+          <RectSign bg={BLUE}>
+            {/* Roof over white P (SSV 4.21) */}
+            <path d="M22 35 L50 20 L78 35" fill="none" stroke={WHITE} strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="50" y="76" textAnchor="middle" fontSize="46" fontWeight="900" fill={WHITE}>
+              P
+            </text>
+          </RectSign>
+        );
+      case 'info-ev-charging':
+        return (
+          <RectSign bg={BLUE}>
+            <text x="34" y="57" textAnchor="middle" fontSize="38" fontWeight="900" fill={WHITE}>
+              P
+            </text>
+            {/* Official Swiss SSV 5.42 style charging station + plug cable */}
+            <rect x="52" y="35" width="22" height="38" rx="3.5" fill={GREEN} stroke={WHITE} strokeWidth="2" />
+            <rect x="56" y="40" width="14" height="10" rx="1.5" fill={WHITE} />
+            <path d="M74 48 Q81 48 81 58 Q81 67 74 67" fill="none" stroke={WHITE} strokeWidth="2.6" strokeLinecap="round" />
+            <rect x="78" y="43" width="5" height="6" rx="1" fill={WHITE} />
+            <polygon points="64,54 59,62 63,62 61,69 68,60 64,60" fill={WHITE} />
+          </RectSign>
+        );
+      case 'info-motorway-exit':
+        return (
+          <>
+            {/* Official Swiss GREEN motorway exit directional sign (SSV 4.62) */}
+            <path d="M8 24 L74 24 L92 50 L74 76 L8 76 Z" fill={GREEN} stroke={WHITE} strokeWidth="3.5" strokeLinejoin="round" />
+            <text x="45" y="47" textAnchor="middle" fontSize="14" fontWeight="900" fill={WHITE}>
+              AUSFAHRT
+            </text>
+            <path d="M24 62 L62 62" stroke={WHITE} strokeWidth="4.5" strokeLinecap="round" />
+            <polygon points="73,62 60,55 60,69" fill={WHITE} />
+          </>
+        );
+      case 'info-end-village-main':
+        return (
+          <>
+            {/* Blue Swiss main-road village name crossed out with red diagonal (SSV 4.28) */}
+            <rect x="6" y="24" width="88" height="52" rx="6" fill={BLUE} stroke={WHITE} strokeWidth="3.5" />
+            <text x="50" y="56" textAnchor="middle" fontSize="18" fontWeight="900" fill={WHITE}>
+              Luzern
+            </text>
+            <line x1="12" y1="74" x2="88" y2="26" stroke={RED} strokeWidth="7.5" />
+          </>
+        );
+      case 'supp-distance':
+        return (
+          <>
+            <rect x="10" y="24" width="80" height="52" rx="6" fill={WHITE} stroke={INK} strokeWidth="3.5" />
+            <text x="50" y="58" textAnchor="middle" fontSize="22" fontWeight="900" fill={INK}>
+              200 m
+            </text>
+          </>
+        );
+      case 'supp-length':
+        return (
+          <>
+            <rect x="8" y="24" width="84" height="52" rx="6" fill={WHITE} stroke={INK} strokeWidth="3.5" />
+            <path d="M18 64 L18 38 M82 64 L82 38" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+            <polygon points="18,31 13,41 23,41" fill={INK} />
+            <polygon points="82,31 77,41 87,41" fill={INK} />
+            <text x="50" y="57" textAnchor="middle" fontSize="19" fontWeight="900" fill={INK}>
+              2 km
+            </text>
+          </>
+        );
+      case 'supp-arrows-parking':
+        return (
+          <>
+            <rect x="10" y="24" width="80" height="52" rx="6" fill={WHITE} stroke={INK} strokeWidth="3.5" />
+            <path d="M24 50 L76 50" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+            <polygon points="15,50 28,41 28,59" fill={INK} />
+            <polygon points="85,50 72,41 72,59" fill={INK} />
+          </>
+        );
+      case 'supp-ice-snow':
+        return (
+          <>
+            <rect x="14" y="14" width="72" height="72" rx="6" fill={WHITE} stroke={INK} strokeWidth="3.5" />
+            {/* Crisp snowflake / ice crystal (SSV 5.13) */}
+            <g stroke={INK} strokeWidth="4" strokeLinecap="round">
+              <line x1="50" y1="24" x2="50" y2="76" />
+              <line x1="27" y1="37" x2="73" y2="63" />
+              <line x1="73" y1="37" x2="27" y2="63" />
+            </g>
+            <g stroke={INK} strokeWidth="2.8" strokeLinecap="round">
+              <path d="M44 30 L50 35 L56 30 M44 70 L50 65 L56 70" fill="none" />
+              <path d="M32 34 L36 41 L29 44 M68 66 L64 59 L71 56" fill="none" />
+              <path d="M68 34 L64 41 L71 44 M32 66 L36 59 L29 56" fill="none" />
+            </g>
+          </>
+        );
+      case 'supp-wet-road':
+        return (
+          <>
+            <rect x="8" y="22" width="84" height="56" rx="6" fill={WHITE} stroke={INK} strokeWidth="3.5" />
+            <text x="50" y="47" textAnchor="middle" fontSize="14" fontWeight="900" fill={INK}>
+              Bei Nässe
+            </text>
+            <text x="50" y="64" textAnchor="middle" fontSize="11" fontWeight="700" fill="#475569">
+              Su bagnato
+            </text>
+          </>
+        );
+      case 'supp-delivery-exempt':
+        return (
+          <>
+            <rect x="8" y="20" width="84" height="60" rx="6" fill={WHITE} stroke={INK} strokeWidth="3.5" />
+            <text x="50" y="45" textAnchor="middle" fontSize="11" fontWeight="900" fill={INK}>
+              Zubringerdienst
+            </text>
+            <text x="50" y="63" textAnchor="middle" fontSize="12" fontWeight="800" fill={INK}>
+              gestattet
+            </text>
+          </>
+        );
     }
   };
 

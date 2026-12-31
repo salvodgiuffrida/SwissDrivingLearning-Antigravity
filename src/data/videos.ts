@@ -558,6 +558,168 @@ export const LESSON_VIDEOS: LessonVideo[] = [
       },
     ],
   },
+  {
+    topicId: 'vehicle',
+    src: './videos/vehicle.mp4',
+    poster: './videos/vehicle.jpg',
+    durationSec: 15,
+    legalTag: 'SVG Art. 29 · VTS Art. 58 · ASTRA 2026',
+    cues: [
+      {
+        start: 0,
+        end: 5,
+        badge: 'RED Stop · AMBER Check · BLUE High Beam',
+        headline: {
+          en: 'Dashboard Warning Light Colors',
+          it: 'Colori delle spie del cruscotto',
+          de: 'Farbcode der Kontrollleuchten',
+        },
+        narration: {
+          en: 'Red warning lights like oil pressure or brakes mean stop safely immediately. Amber means inspect soon. Blue always means your high beams are switched on!',
+          it: 'Le spie rosse come olio o freni impongono di fermarsi subito. Il giallo richiede un controllo presto. Il blu indica sempre gli abbaglianti accesi!',
+          de: 'Rote Lampen wie Öldruck oder Bremse bedeuten sofort sicher anhalten. Gelb heisst rasch prüfen. Blau zeigt immer das eingeschaltete Fernlicht an!',
+        },
+      },
+      {
+        start: 5,
+        end: 10,
+        badge: 'Docs · 1.6 mm Tread · MFK 5-3-2 yrs',
+        headline: {
+          en: 'Documents, Tire Tread & MFK',
+          it: 'Documenti, pneumatici e collaudo MFK',
+          de: 'Ausweise, Reifenprofil & MFK-Intervalle',
+        },
+        narration: {
+          en: 'Always carry your original driving license and vehicle registration. Minimum legal tire tread is 1.6 millimeters, with 4 millimeters recommended in winter.',
+          it: 'Porta sempre in originale licenza di condurre e licenza di circolazione. Il battistrada minimo legale è 1,6 millimetri, consigliati almeno 4 in inverno.',
+          de: 'Führer- und Fahrzeugausweis immer im Original mitführen. Das gesetzliche Mindestprofil beträgt 1.6 Millimeter, im Winter sind 4 Millimeter empfohlen.',
+        },
+      },
+      {
+        start: 10,
+        end: 15,
+        badge: 'Cat. B ≤ 3.5 t · E-Vans ≤ 4.25 t',
+        headline: {
+          en: 'Cat. B Weights, Trailers & 2026 E-Vans',
+          it: 'Pesi Cat. B, rimorchi e furgoni 4,25 t',
+          de: 'Kat.-B-Gewichte, Anhänger & 4.25 t E-Vans',
+        },
+        narration: {
+          en: 'Category B covers vehicles up to 3.5 tonnes plus a 750 kilogram trailer, or heavier if combined stays under 3.5 tonnes—plus zero-emission vans up to 4.25 tonnes in Switzerland.',
+          it: 'La categoria B copre veicoli fino a 3,5 tonnellate più rimorchio fino a 750 kg, o oltre se il totale resta entro 3,5 t, più furgoni elettrici fino a 4,25 t in Svizzera.',
+          de: 'Kategorie B gilt bis 3.5 Tonnen plus Anhänger bis 750 kg oder schwerer bei Gesamtzug bis 3.5 Tonnen — sowie emissionsfreie Lieferwagen bis 4.25 Tonnen im Binnenverkehr.',
+        },
+      },
+    ],
+  },
+  {
+    topicId: 'eco',
+    src: './videos/eco.mp4',
+    poster: './videos/eco.jpg',
+    durationSec: 15,
+    legalTag: 'VRV Art. 33 · VAF (SR 741.59, 2025)',
+    cues: [
+      {
+        start: 0,
+        end: 5,
+        badge: '2000–2500 rpm · Coast in Gear',
+        headline: {
+          en: 'Swiss Eco-Drive Fuel-Saving Habits',
+          it: 'Principi Eco-Drive svizzeri',
+          de: 'Schweizer Eco-Drive-Grundsätze',
+        },
+        narration: {
+          en: 'Shift up early around 2,000 to 2,500 rpm, coast in gear using fuel cut-off, remove unused roof boxes, and switch off your engine at closed rail barriers.',
+          it: 'Cambia marcia presto attorno ai 2’000–2’500 giri, sfrutta il rilascio a marcia inserita, togli i portapacchi vuoti e spegni il motore ai passaggi a livello.',
+          de: 'Schalte früh bei 2’000 bis 2’500 Touren hoch, rolle im Gang aus, entferne unbenutzte Dachboxen und stelle den Motor an geschlossenen Barrieren ab.',
+        },
+      },
+      {
+        start: 5,
+        end: 10,
+        badge: '2025 Noise Crackdown · CHF 10’000',
+        headline: {
+          en: 'Avoidable Noise & 2025 Exhaust Rules',
+          it: 'Rumori evitabili e stretta 2025',
+          de: 'Vermeidbarer Lärm & Verschärfung 2025',
+        },
+        narration: {
+          en: 'Warming up a parked engine or revving needlessly violates VRV Article 33. Since 2025, deliberate exhaust backfiring or manipulation carries fines up to 10,000 francs.',
+          it: 'Scaldare il motore da fermi viola l’ONC articolo 33. Dal 2025 scoppiettii intenzionali e scarichi manipolati comportano multe fino a 10’000 franchi.',
+          de: 'Warmlaufenlassen im Stand verstösst gegen VRV Artikel 33. Seit 2025 drohen bei absichtlichem Auspuffknallen oder Manipulation Bussen bis 10’000 Franken.',
+        },
+      },
+      {
+        start: 10,
+        end: 15,
+        badge: 'VAF 2025 · Level 3 vs. Level 2',
+        headline: {
+          en: 'Automated Driving: Level 3 vs. Level 2',
+          it: 'Guida automatizzata: Livello 3 vs. 2',
+          de: 'Automatisiertes Fahren: Stufe 3 vs. 2',
+        },
+        narration: {
+          en: 'Since March 2025, approved Level 3 Motorway Pilots allow taking hands off the wheel while staying ready to resume control—but standard Level 2 lane assist requires 100 percent supervision!',
+          it: 'Dal marzo 2025 i piloti autostradali Livello 3 omologati permettono di lasciare il volante restando pronti a intervenire, ma il Livello 2 richiede attenzione al 100%!',
+          de: 'Seit März 2025 erlaubt ein zugelassener Stufe-3-Autobahnpilot das Loslassen bei Übernahmebereitschaft — normale Stufe-2-Assistenten erfordern aber volle Dauerüberwachung!',
+        },
+      },
+    ],
+  },
+  {
+    topicId: 'maneuvers',
+    src: './videos/maneuvers.mp4',
+    poster: './videos/maneuvers.jpg',
+    durationSec: 15,
+    legalTag: 'SVG Art. 15a & 35 · asa 2027 (55 Q)',
+    cues: [
+      {
+        start: 0,
+        end: 5,
+        badge: 'SVG Art. 35 · Overtaking Bans',
+        headline: {
+          en: 'Strict Swiss Overtaking Prohibitions',
+          it: 'Divieti rigorosi di sorpasso',
+          de: 'Strikte Schweizer Überholverbote',
+        },
+        narration: {
+          en: 'Never overtake before blind crests or curves, right before pedestrian or rail crossings, or across a solid Sicherheitslinie—and never accelerate when someone overtakes you!',
+          it: 'Non sorpassare mai prima di dossi o curve cieche, strisce pedonali, passaggi a livello o linee continue — e non accelerare mai quando vieni sorpassato!',
+          de: 'Überhole nie vor blinden Kuppen oder Kurven, vor Fussgängerstreifen, Bahnübergängen oder Sicherheitslinien — und beschleunige nie, wenn du überholt wirst!',
+        },
+      },
+      {
+        start: 5,
+        end: 10,
+        badge: '2× Speed = 4× Force · Aquaplaning',
+        headline: {
+          en: 'Curve Physics & Aquaplaning Reaction',
+          it: 'Fisica in curva e reazione aquaplaning',
+          de: 'Fliehkraft, Bremsweg & Aquaplaning',
+        },
+        narration: {
+          en: 'Doubling your speed quadruples both curve centrifugal force and braking distance. If your car aquaplanes, lift off the gas, declutch, and hold the wheel straight without slamming the brakes.',
+          it: 'Raddoppiare la velocità quadruplica sia forza centrifuga sia spazio di frenata. In aquaplaning togli il gas, premi la frizione e tieni dritto senza frenate brusche.',
+          de: 'Doppeltes Tempo vervierfacht Fliehkraft und Bremsweg. Bei Aquaplaning sofort vom Gas, auskuppeln und Lenkrad ruhig gerade halten — nicht stark bremsen!',
+        },
+      },
+      {
+        start: 10,
+        end: 15,
+        badge: '3-Yr Probation · WAB ≤ 12 mo · 55 Q',
+        headline: {
+          en: '2-Phase WAB Probation & 2027 asa Exam',
+          it: 'Patente in prova WAB ed esame asa 2027',
+          de: 'Probezeit, WAB-Kurs & asa-Prüfung 2027',
+        },
+        narration: {
+          en: 'New drivers have a 3-year probation with 0.1 per mille alcohol limit and mandatory 1-day WAB within 12 months. A second withdrawal offense annuls the license permanently!',
+          it: 'I neopatentati hanno 3 anni di prova, limite 0,1 per mille e corso WAB entro 12 mesi. Una seconda infrazione con ritiro annulla definitivamente la patente!',
+          de: 'Neulenkende haben 3 Jahre Probezeit mit 0.1 Promille und WAB-Pflicht innert 12 Monaten. Ein zweiter Ausweisentzug annulliert den Führerausweis definitiv!',
+        },
+      },
+    ],
+  },
 ];
 
 export const LESSON_VIDEO_MAP = Object.fromEntries(

@@ -92,8 +92,8 @@ const SIM_UI: Record<
   en: {
     title: 'First-Person Swiss 3D Driving Simulator',
     subtitle:
-      'Drive from the cockpit with realistic turning, live Rear-View Mirror & Cruise Control (C) through 18 Swiss traffic rules — single scenario or continuous Grand Tour.',
-    grandTour: 'Continuous Grand Tour (All 18)',
+      'Drive from the cockpit with realistic turning, live Rear-View Mirror & Cruise Control (C) through 22 Swiss traffic rules — single scenario or continuous Grand Tour.',
+    grandTour: 'Continuous Grand Tour (All 22)',
     singleMode: 'Single Scenario',
     restart: 'Restart',
     pause: 'Pause',
@@ -131,8 +131,8 @@ const SIM_UI: Record<
   it: {
     title: 'Simulatore di Guida 3D Svizzero (Visuale Conducente)',
     subtitle:
-      'Guida dall’abitacolo con svolte reali, specchietto retrovisore live e Cruise Control (C) attraverso 18 regole svizzere — scenario singolo o Gran Tour continuo.',
-    grandTour: 'Gran Tour Continuo (Tutti i 18)',
+      'Guida dall’abitacolo con svolte reali, specchietto retrovisore live e Cruise Control (C) attraverso 22 regole svizzere — scenario singolo o Gran Tour continuo.',
+    grandTour: 'Gran Tour Continuo (Tutti i 22)',
     singleMode: 'Scenario Singolo',
     restart: 'Ricomincia',
     pause: 'Pausa',
@@ -170,8 +170,8 @@ const SIM_UI: Record<
   de: {
     title: 'Schweizer 3D-Fahrsimulator (Cockpit-Perspektive)',
     subtitle:
-      'Fahre mit echtem Abbiegen, Live-Rückspiegel & Tempomat (C) durch 18 Schweizer Verkehrsregeln — Einzelszenario oder durchgehende Grand Tour.',
-    grandTour: 'Durchgehende Grand Tour (Alle 18)',
+      'Fahre mit echtem Abbiegen, Live-Rückspiegel & Tempomat (C) durch 22 Schweizer Verkehrsregeln — Einzelszenario oder durchgehende Grand Tour.',
+    grandTour: 'Durchgehende Grand Tour (Alle 22)',
     singleMode: 'Einzelszenario',
     restart: 'Neu starten',
     pause: 'Pause',

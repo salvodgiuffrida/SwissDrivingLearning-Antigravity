@@ -160,7 +160,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <button
             type="button"
-            onClick={() => onStartQuiz({ type: 'exam', questionCount: 50 })}
+            onClick={() => onStartQuiz({ type: 'exam', questionCount: 55 })}
             className="group flex flex-col justify-between rounded-2xl border border-red-200 bg-gradient-to-br from-red-600 to-red-700 p-4 text-left text-white shadow-sm transition hover:shadow-md cursor-pointer dark:border-red-900"
           >
             <div className="flex items-center justify-between">

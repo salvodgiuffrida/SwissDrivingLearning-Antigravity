@@ -15,6 +15,9 @@ import {
   ShieldAlert,
   TrafficCone,
   CloudFog,
+  Car,
+  Leaf,
+  Compass,
   Play,
   X,
 } from 'lucide-react';
@@ -47,6 +50,9 @@ const TOPIC_ICON: Record<string, React.FC<{ className?: string }>> = {
   ShieldAlert,
   TrafficCone,
   CloudFog,
+  Car,
+  Leaf,
+  Compass,
 };
 
 export const LessonsView: React.FC<LessonsViewProps> = ({

@@ -1028,6 +1028,361 @@ export const THEORY_LESSONS: TheoryLesson[] = [
       de: 'Geplantes v2-Video: 50-Meter-Sichtweite für Nebelschlusslicht, Unfallstelle sichern & Kindersitz-Check.',
     },
   },
+  {
+    id: 'vehicle',
+    order: 11,
+    icon: 'Car',
+    legalRefs: ['SVG Art. 29', 'VRV Art. 57–58', 'VTS Art. 33 & 58', 'VZV Art. 3'],
+    estimatedMinutes: 6,
+    title: {
+      en: 'Dashboard Lights, Vehicle Fitness & Documents',
+      it: 'Spie del cruscotto, idoneità veicolo e documenti',
+      de: 'Kontrollleuchten, Betriebssicherheit & Papiere',
+    },
+    subtitle: {
+      en: 'Red vs. amber vs. blue dashboard lights, MFK inspections, tire tread, documents, and Cat. B weight/trailer rules (incl. 4.25 t e-vans).',
+      it: 'Spie rosse, gialle e blu, collaudo MFK, battistrada, documenti e limiti peso/rimorchi Cat. B (incl. furgoni elettrici 4,25 t).',
+      de: 'Rote, gelbe & blaue Kontrollleuchten, MFK-Intervalle, Reifenprofil, Ausweise & Kat.-B-Gewichte (inkl. 4.25 t E-Lieferwagen).',
+    },
+    sections: [
+      {
+        heading: {
+          en: 'Dashboard Warning Light Color Code (Kontrollleuchten)',
+          it: 'Codice colori delle spie del cruscotto',
+          de: 'Farbcode der Kontrollleuchten im Cockpit',
+        },
+        body: {
+          en: 'Official Swiss asa theory exams test your reaction to dashboard indicators using a strict traffic-light color logic:',
+          it: 'Gli esami ufficiali svizzeri asa verificano la tua reazione alle spie del cruscotto secondo una logica semaforica precisa:',
+          de: 'An der offiziellen asa-Theorieprüfung werden Kontrollleuchten nach dem klaren Ampel-Prinzip abgefragt:',
+        },
+        bullets: [
+          {
+            en: 'RED (Stop Immediately!): Oil pressure, brake system/fluid fault, battery/alternator, engine overheating, or open seatbelt/door. Pull over safely at once and switch off the engine where appropriate — continuing risks severe mechanical damage or brake failure.',
+            it: 'ROSSO (Fermati subito!): Pressione olio, guasto freni/liquido freni, batteria/alternatore, surriscaldamento motore o cintura/porta aperta. Fermati in sicurezza al più presto e spegni il motore se necessario!',
+            de: 'ROT (Sofort anhalten!): Öldruck, Bremsanlage/Bremsflüssigkeit, Batterie/Alternator, Motorüberhitzung oder Gurt/Türe offen. Umgehend sicher anhalten und Motor ggf. abstellen!',
+          },
+          {
+            en: 'AMBER / YELLOW (Check Promptly / Caution): Check Engine (MIL), ABS fault, ESP/traction intervention, TPMS tire pressure, low fuel reserve, or active rear fog light. Drive carefully and have faults checked at a workshop promptly.',
+            it: 'GIALLO / AMBRA (Controlla al più presto / Attenzione): Avaria motore (MIL), guasto ABS, intervento ESP, pressione pneumatici TPMS, riserva carburante o retronebbia acceso. Guida con prudenza e fai controllare in officina.',
+            de: 'GELB / ORANGE (Bald prüfen / Achtung): Motorkontrollleuchte (MIL), ABS-Störung, ESP, Reifendruck (TPMS), Tankreserve oder Nebelschlusslicht aktiv. Vorsichtig weiterfahren und rasch in der Werkstatt prüfen lassen.',
+          },
+          {
+            en: 'GREEN & BLUE (Information): Green = active normal functions (low beam, turn signals, cruise control, front fog lights). BLUE = High beams (Fernlicht) are switched ON — dip immediately for oncoming or preceding traffic!',
+            it: 'VERDE E BLU (Informazione): Verde = funzioni attive (anabbaglianti, frecce, cruise control, fendinebbia anteriori). BLU = Abbaglianti ACCESI — disattivali subito incrociando o seguendo altri veicoli!',
+            de: 'GRÜN & BLAU (Information): Grün = normale Funktionen aktiv (Abblendlicht, Blinker, Tempomat, Nebelscheinwerfer). BLAU = Fernlicht EIN — bei Gegenverkehr oder Vorausfahrenden sofort abblenden!',
+          },
+        ],
+      },
+      {
+        heading: {
+          en: 'Mandatory Documents, Tires & MFK Inspection',
+          it: 'Documenti obbligatori, pneumatici e collaudo MFK',
+          de: 'Mitführpflicht, Reifenprofil & MFK-Prüfung',
+        },
+        body: {
+          en: 'Under SVG Art. 29, the driver is always legally responsible for ensuring the vehicle is roadworthy before every trip:',
+          it: 'Secondo la LCStr art. 29, il conducente è sempre legalmente responsabile della sicurezza di funzionamento del veicolo prima di ogni viaggio:',
+          de: 'Gemäss SVG Art. 29 trägt immer die lenkende Person die Verantwortung für die Betriebssicherheit vor jeder Fahrt:',
+        },
+        bullets: [
+          {
+            en: 'Mandatory Documents (SVG Art. 10 Abs. 4): Always carry your Driving License (Führerausweis) AND Vehicle Registration (Fahrzeugausweis). Forgetting either brings an Ordnungsbusse (CHF 20 each).',
+            it: 'Documenti obbligatori: porta sempre con te la licenza di condurre (Führerausweis) E la licenza di circolazione (Fahrzeugausweis). Dimenticarli comporta una multa disciplinare (CHF 20 ciascuno).',
+            de: 'Mitführpflicht: Führerausweis UND Fahrzeugausweis müssen immer im Original mitgeführt werden (Ordnungsbusse je CHF 20 bei Vergessen).',
+          },
+          {
+            en: 'Tires & Brakes (VTS Art. 58): Legal minimum tread depth is 1.6 mm across the main grooves; in winter, at least 4 mm winter tires are strongly recommended (driving on summer tires in snow risks liability and license withdrawal!).',
+            it: 'Pneumatici e freni (OETV art. 58): profondità minima legale del battistrada 1,6 mm; in inverno sono fortemente raccomandati pneumatici invernali con almeno 4 mm (gomme estive sulla neve = rischio responsabilità e ritiro patente!).',
+            de: 'Reifen & Bremsen (VTS Art. 58): Gesetzliche Mindestprofiltiefe 1.6 mm; im Winter dringend Winterreifen mit mind. 4 mm empfohlen (Sommerreifen auf Schnee führen zu Mithaftung & Ausweisentzug!).',
+          },
+          {
+            en: 'Periodic Inspection (MFK / Collaudo, VTS Art. 33): Passenger cars undergo official cantonal inspection first after 5 years, second after 3 years, and then every 2 years.',
+            it: 'Collaudo periodico (MFK, OETV art. 33): le autovetture vengono controllate dall’ufficio della circolazione la prima volta dopo 5 anni, poi dopo 3 anni e successivamente ogni 2 anni.',
+            de: 'Periodische Nachprüfung (MFK, VTS Art. 33): Personenwagen erstmals nach 5 Jahren, dann nach 3 Jahren und danach alle 2 Jahre.',
+          },
+        ],
+      },
+      {
+        heading: {
+          en: 'Category B Weights, Trailers & 2026 Zero-Emission 4.25 t Vans',
+          it: 'Pesi Cat. B, rimorchi e furgoni elettrici 4,25 t (2026)',
+          de: 'Kategorie-B-Gewichte, Anhänger & 4.25 t E-Lieferwagen (2026)',
+        },
+        body: {
+          en: 'Know exactly what your Swiss Category B license entitles you to drive:',
+          it: 'Ecco esattamente quali veicoli e rimorchi puoi guidare con la patente svizzera di categoria B:',
+          de: 'Das darfst du mit dem Schweizer Führerausweis der Kategorie B lenken:',
+        },
+        bullets: [
+          {
+            en: 'Standard Cat. B (VZV Art. 3): Motor vehicles ≤ 3,500 kg gross weight and ≤ 8 passenger seats (9 including driver), plus a trailer ≤ 750 kg — OR a heavier trailer (> 750 kg) as long as the combined gross weight of car + trailer does not exceed 3,500 kg.',
+            it: 'Cat. B standard (OAC art. 3): autoveicoli fino a 3’500 kg di peso totale e max 8 passeggeri (9 con conducente), più un rimorchio ≤ 750 kg — oppure un rimorchio > 750 kg purché il peso totale del convoglio non superi 3’500 kg.',
+            de: 'Standard Kat. B (VZV Art. 3): Motorwagen bis 3’500 kg Gesamtgewicht und max. 8 Sitzplätze ausser dem Fahrersitz, plus Anhänger ≤ 750 kg — oder schwererer Anhänger, sofern das Gesamtzugsgewicht ≤ 3’500 kg bleibt.',
+          },
+          {
+            en: 'Zero-Emission Delivery Vans up to 4.25 t (ASTRA, expanded Oct. 2026): Electric/hydrogen vans from 3.5 t up to 4.25 t (where extra mass comes from the battery/zero-emission drive) may be driven with Cat. B in Swiss domestic traffic, up to 120 km/h on motorways, exempt from «No Trucks» (SSV 2.07) and tachograph.',
+            it: 'Furgoni a zero emissioni fino a 4,25 t (USTRA, esteso ott. 2026): i furgoni elettrici/idrogeno tra 3,5 e 4,25 t (peso extra dovuto alle batterie) si guidano in Svizzera con Cat. B, fino a 120 km/h in autostrada, esentati da «Divieto autocarri» (2.07) e tachigrafo.',
+            de: 'Emissionsfreie Lieferwagen bis 4.25 t (ASTRA, ab Okt. 2026 erweitert): Elektro-/Wasserstoff-Lieferwagen von 3.5 bis 4.25 t (Mehrgewicht durch Antrieb) dürfen im CH-Binnenverkehr mit Kat. B bis 120 km/h auf Autobahnen, ohne LKW-Verbot (2.07) & ohne Fahrtschreiber gefahren werden.',
+          },
+        ],
+      },
+    ],
+    swissWatchOut: {
+      en: 'If the RED brake or oil pressure light illuminates while driving, NEVER «just drive home» — pull over immediately at the next safe spot. And remember: a BLUE indicator on your dash always means your high beams are dazzling other road users!',
+      it: 'Se durante la guida si accende la spia ROSSA dei freni o della pressione olio, NON continuare fino a casa: fermati subito nel primo punto sicuro. E ricorda: una spia BLU sul cruscotto indica sempre che hai gli abbaglianti accesi!',
+      de: 'Leuchtet während der Fahrt die ROTE Brems- oder Öldrucklampe auf, NIEMALS einfach weiterfahren — sofort sicher anhalten! Und merke: Eine BLAUE Leuchte im Cockpit bedeutet immer, dass dein Fernlicht andere blendet!',
+    },
+    relatedSigns: [
+      'prohib-max-weight',
+      'prohib-max-axle-weight',
+      'prohib-max-width',
+      'prohib-max-height',
+      'prohib-max-length',
+      'prohib-no-trailers',
+    ],
+    videoPlanned: {
+      en: 'Offline explainer video: Red/Amber/Blue dashboard warning lights, documents & Cat. B weights.',
+      it: 'Video esplicativo offline: Spie rosse/gialle/blu, documenti obbligatori e pesi Cat. B.',
+      de: 'Offline-Erklärvideo: Rote/Gelbe/Blaue Kontrollleuchten, Ausweise & Kat.-B-Gewichte.',
+    },
+  },
+  {
+    id: 'eco',
+    order: 12,
+    icon: 'Leaf',
+    legalRefs: ['VRV Art. 33', 'VAF (SR 741.59, 2025)', 'SVG Art. 25a–25h'],
+    estimatedMinutes: 5,
+    title: {
+      en: 'Eco-Drive, Noise Rules & Automated Driving (2025–2026)',
+      it: 'Eco-Drive, norme sul rumore e guida automatizzata (2025–2026)',
+      de: 'Eco-Drive, Lärmregeln & Automatisiertes Fahren (2025–2026)',
+    },
+    subtitle: {
+      en: 'Fuel-saving Eco-Drive habits, 2025 ASTRA vehicle noise penalties, and the Swiss VAF framework for Level 3 Motorway Pilot & automated parking.',
+      it: 'Tecniche Eco-Drive, sanzioni USTRA 2025 contro il rumore e ordinanza svizzera OGA per pilota autostradale Livello 3 e parcheggio automatizzato.',
+      de: 'Sparsames Eco-Drive, verschärfte ASTRA-Lärmbussen 2025 & Schweizer VAF-Regeln für Autobahnpilot (Stufe 3) und automatisiertes Parkieren.',
+    },
+    sections: [
+      {
+        heading: {
+          en: 'Eco-Drive: Smart, Calm & Economical Driving',
+          it: 'Eco-Drive: guida fluida, previdente ed economica',
+          de: 'Eco-Drive: Vorausschauend & sparsam fahren',
+        },
+        body: {
+          en: 'Eco-Drive reduces fuel consumption by 10–15%, cuts CO₂ and noise, and is actively tested in Swiss VKU and theory exams:',
+          it: 'Lo stile Eco-Drive riduce i consumi del 10–15%, abbassa CO₂ e rumore ed è oggetto d’esame in Svizzera:',
+          de: 'Eco-Drive senkt den Verbrauch um 10–15 %, reduziert Lärm sowie CO₂ und wird an der CH-Prüfung gezielt abgefragt:',
+        },
+        bullets: [
+          {
+            en: 'Upshift Early & Cruise in High Gear: Shift up around 2,000–2,500 rpm (skip gears when appropriate) and maintain steady speed in the highest comfortable gear.',
+            it: 'Cambia marcia presto: passa alla marcia superiore attorno a 2’000–2’500 giri/min e mantieni velocità costante con la marcia più alta possibile.',
+            de: 'Früh hochschalten: Bei ca. 2’000–2’500 U/min hochschalten (Gänge auch überspringen) und möglichst im hohen Gang gleichmässig rollen.',
+          },
+          {
+            en: 'Anticipate & Coast in Gear: Look far ahead; lift off the accelerator early while staying in gear (overrun fuel cut-off = zero fuel consumption, or regenerative braking in EVs/hybrids).',
+            it: 'Anticipa e sfrutta il rilascio: guarda lontano e rilascia presto l’acceleratore lasciando la marcia inserita (cut-off = consumo zero, o rigenerazione sulle auto elettriche/ibride).',
+            de: 'Vorausschauen & Schubabschaltung nutzen: Früh vom Gas gehen und im Gang ausrollen (0 l Verbrauch bzw. Rekuperation bei E-Autos/Hybriden).',
+          },
+          {
+            en: 'Cut Drag & Idle Waste: Check tire pressure monthly, remove unused roof boxes/ski racks (up to +20% consumption), and switch off the engine at barriers, traffic jams, or long stops (VRV Art. 33).',
+            it: 'Riduci attriti e soste a motore acceso: controlla la pressione gomme, rimuovi portasci/box tetto inutilizzati (fino a +20% consumi) e spegni il motore a passaggi a livello o code ferme (ONC art. 33).',
+            de: 'Ballast & Leerlauf vermeiden: Reifendruck prüfen, unbenutzte Dachboxen/Skiträger abmontieren (bis +20 % Verbrauch) und Motor an Barrieren/Staus abstellen (VRV Art. 33).',
+          },
+        ],
+      },
+      {
+        heading: {
+          en: 'Avoidable Vehicle Noise (VRV Art. 33 — 2025 ASTRA Crackdown)',
+          it: 'Rumori evitabili del veicolo (ONC art. 33 — Stretta USTRA 2025)',
+          de: 'Vermeidbarer Fahrzeuglärm (VRV Art. 33 — Verschärfung 2025)',
+        },
+        body: {
+          en: 'Switzerland enforces strict quiet-driving rules — especially in towns and at night:',
+          it: 'La Svizzera applica norme severe contro i rumori inutili, soprattutto negli abitati e di notte:',
+          de: 'Die Schweiz ahndet unnötigen Fahrzeuglärm streng — besonders in Wohngebieten und nachts:',
+        },
+        bullets: [
+          {
+            en: 'Forbidden Actions: Unnecessary engine idling (e.g. warming up the car in winter), revving at high RPM in low gears, slamming doors/trunks loudly at night, or repeatedly circling residential blocks.',
+            it: 'Comportamenti vietati: lasciare il motore acceso da fermi (es. per scaldare l’auto d’inverno), sgasare in marce basse, sbattere portiere di notte o girare inutilmente nei quartieri.',
+            de: 'Verboten: Unnötiges Warmlaufenlassen im Stand (z. B. beim Eiskratzen), Hochdrehen in tiefen Gängen, lautes Türenschlagen nachts oder unnötiges Herumfahren im Quartier.',
+          },
+          {
+            en: 'Since January 1, 2025: Deliberately producing exhaust backfiring («pops & bangs») or driving with a manipulated exhaust carries dramatically higher penalties — fines up to CHF 10,000!',
+            it: 'Dal 1° gennaio 2025: provocare deliberatamente scoppiettii allo scarico o circolare con scarichi manipolati comporta sanzioni severissime — multe fino a CHF 10’000!',
+            de: 'Seit 1. Januar 2025: Absichtliches Auspuffknallen («Backfire») und manipulierte Schalldämpfer werden massiv härter bestraft — Bussen bis CHF 10’000!',
+          },
+        ],
+      },
+      {
+        heading: {
+          en: 'Automated Driving Rules (VAF — In Force Since March 1, 2025)',
+          it: 'Guida automatizzata in Svizzera (OGA — in vigore dal 1° marzo 2025)',
+          de: 'Automatisiertes Fahren in der Schweiz (VAF — seit 1. März 2025)',
+        },
+        body: {
+          en: 'Switzerland’s Automated Driving Ordinance (VAF) introduced three legal categories of automated driving — now tested on the 2027 asa exam:',
+          it: 'L’Ordinanza svizzera sulla guida automatizzata (OGA) disciplina tre casi legali — ora presenti anche nell’esame teorico asa 2027:',
+          de: 'Die Verordnung über das automatisierte Fahren (VAF) regelt drei Anwendungsfälle — neu auch Stoff der asa-Prüfung 2027:',
+        },
+        bullets: [
+          {
+            en: '1. Motorway Pilot (Level 3 / Autobahnpilot): On Swiss Autobahnen with an officially type-approved Level 3 system, drivers may release the steering wheel and stop continuously monitoring traffic — BUT must stay ready to take back control promptly when alerted (e.g. roadworks or motorway end).',
+            it: '1. Pilota autostradale (Livello 3 / Autobahnpilot): in autostrada con un sistema di Livello 3 omologato puoi lasciare il volante e non sorvegliare continuamente il traffico, MA devi restare pronto a riprendere subito il controllo su richiesta del sistema.',
+            de: '1. Autobahnpilot (Stufe 3): Auf Autobahnen darf bei einem typengenehmigten Stufe-3-System das Lenkrad losgelassen und der Verkehr vorübergehend nicht dauernd überwacht werden — du musst aber jederzeit bereit sein, bei Aufforderung rasch zu übernehmen.',
+          },
+          {
+            en: '2. Automated Valet Parking: Driverless parking from a drop-off zone is allowed ONLY in specifically equipped and officially signed parking facilities.',
+            it: '2. Parcheggio automatizzato (Valet Parking): il parcheggio senza conducente è consentito SOLO in autosili o aree appositamente attrezzate e segnalate.',
+            de: '2. Automatisiertes Parkieren: Führerloses Einparken ab einer Übergabezone ist NUR in speziell ausgerüsteten und entsprechend signalisierten Parkhäusern/Flächen zulässig.',
+          },
+          {
+            en: '3. Driverless Vehicles: Fully driverless shuttles/delivery vehicles may operate only on canton-approved routes under continuous remote operator supervision.',
+            it: '3. Veicoli senza conducente: navette o veicoli completamente autonomi possono circolare solo su tratte approvate dal Cantone sotto supervisione costante di un operatore remoto.',
+            de: '3. Führerlose Fahrzeuge: Komplett fahrerlose Fahrzeuge dürfen nur auf kantonal genehmigten Strecken unter ständiger Überwachung durch einen Remote-Operator verkehren.',
+          },
+        ],
+      },
+    ],
+    swissWatchOut: {
+      en: 'Normal Driver Assistance Systems (Level 2: Adaptive Cruise Control + Lane Keeping Assist) are NOT an Autobahnpilot! With Level 2 systems you MUST keep supervising the road continuously and keep your hands ready on the wheel at all times.',
+      it: 'I normali sistemi di assistenza (Livello 2: Cruise Control adattivo + mantenimento corsia) NON sono un Autobahnpilot! Con il Livello 2 resti responsabile al 100% e devi sorvegliare costantemente la strada con le mani pronte sul volante.',
+      de: 'Normale Fahrassistenzsysteme (Stufe 2: Adaptiver Tempomat + Spurhalteassistent) sind KEIN Autobahnpilot! Bei Stufe 2 bleibt die volle Verantwortung beim Lenker — Verkehr stets überwachen und Hände am Lenkrad behalten!',
+    },
+    relatedSigns: ['info-ev-charging', 'info-parking-garage', 'info-autobahn', 'prohib-end-speed-50'],
+    videoPlanned: {
+      en: 'Offline explainer video: Eco-Drive shifting, 2025 noise rules & Level 3 vs Level 2 automation.',
+      it: 'Video esplicativo offline: Eco-Drive, regole rumore 2025 e differenza Livello 3 vs Livello 2.',
+      de: 'Offline-Erklärvideo: Eco-Drive, Lärmregeln 2025 & Unterschied Autobahnpilot (Stufe 3) vs. Stufe 2.',
+    },
+  },
+  {
+    id: 'maneuvers',
+    order: 13,
+    icon: 'Compass',
+    legalRefs: ['SVG Art. 15a, 31 & 35', 'VRV Art. 10–12', 'VZV Art. 27a–27g'],
+    estimatedMinutes: 6,
+    title: {
+      en: 'Overtaking, Driving Physics & Probation / WAB',
+      it: 'Sorpasso, fisica di guida e patente di prova / WAB',
+      de: 'Überholen, Fahrphysik & Probezeit / WAB',
+    },
+    subtitle: {
+      en: 'Strict Swiss overtaking prohibitions, curve forces & aquaplaning (VKU), fatigue/drugs, 2-phase WAB probation, and the 2027 55-question asa exam.',
+      it: 'Divieti di sorpasso svizzeri, fisica in curva e aquaplaning (VKU), stanchezza/droghe, patente di prova con corso WAB ed esame asa 2027 da 55 domande.',
+      de: 'Strenge CH-Überholverbote, Fliehkraft & Aquaplaning (VKU), Müdigkeit/Drogen, 2-Phasen-Probezeit mit WAB-Kurs & asa-Prüfung 2027 (55 Fragen).',
+    },
+    sections: [
+      {
+        heading: {
+          en: 'Overtaking Rules & Strict Prohibitions (SVG Art. 35)',
+          it: 'Regole e divieti rigorosi di sorpasso (LCStr art. 35)',
+          de: 'Überholregeln & strikte Überholverbote (SVG Art. 35)',
+        },
+        body: {
+          en: 'Overtaking is one of the highest-risk maneuvers on Swiss country roads. You may overtake ONLY when ALL safety conditions are met:',
+          it: 'Il sorpasso è una delle manovre più rischiose sulle strade extraurbane svizzere. Puoi sorpassare SOLO se ricorrono TUTTE queste condizioni:',
+          de: 'Überholen zählt ausserorts zu den riskantesten Manövern. Du darfst NUR überholen, wenn ALLE Bedingungen erfüllt sind:',
+        },
+        bullets: [
+          {
+            en: 'Required Conditions: Clear visibility of the entire overtaking distance, sufficient speed advantage WITHOUT exceeding the speed limit, no oncoming traffic endangered, no following driver already signaling/overtaking, and safe space to merge back in.',
+            it: 'Condizioni obbligatorie: visibilità libera sull’intero tratto, sufficiente differenza di velocità SENZA superare il limite, nessun pericolo per il traffico contrario, nessuno dietro che sta già sorpassando e spazio sicuro per rientrare.',
+            de: 'Voraussetzungen: Ganze Überholstrecke überschaubar, genügender Geschwindigkeitsüberschuss OHNE Tempolimit zu überschreiten, kein Gegenverkehr gefährdet, niemand hinter dir schert aus und sicheres Wiedereinbiegen möglich.',
+          },
+          {
+            en: 'Strictly Forbidden: Immediately before blind crests/curves, right before pedestrian crossings or railway crossings, at unclear intersections, or across a solid Sicherheitslinie (SSV 6.01).',
+            it: 'Severamente vietato: prima di dossi o curve cieche, subito prima di strisce pedonali o passaggi a livello, a incroci poco visibili o oltrepassando una linea continua di sicurezza (6.01).',
+            de: 'Strikt verboten: Vor unübersichtlichen Kuppen/Kurven, unmittelbar vor Fussgängerstreifen oder Bahnübergängen, bei unklaren Verzweigungen oder über eine Sicherheitslinie (6.01).',
+          },
+          {
+            en: 'When Being Overtaken (SVG Art. 35 Abs. 7): Keep well to the right and NEVER increase your speed!',
+            it: 'Quando vieni sorpassato (LCStr art. 35 cpv. 7): tieni bene la destra e NON accelerare MAI!',
+            de: 'Wenn du überholt wirst (SVG Art. 35 Abs. 7): Rechts fahren und NIEMALS die Geschwindigkeit erhöhen!',
+          },
+        ],
+      },
+      {
+        heading: {
+          en: 'Driving Physics, Aquaplaning & Human Factors (VKU)',
+          it: 'Fisica di guida, aquaplaning e fattori umani (VKU)',
+          de: 'Fahrphysik, Aquaplaning & Faktor Mensch (VKU)',
+        },
+        body: {
+          en: 'Core VKU physical & medical principles tested directly on the 2027 asa exam:',
+          it: 'Principi fondamentali di fisica e idoneità alla guida (VKU) testati direttamente nell’esame asa 2027:',
+          de: 'Zentrale VKU-Grundlagen zu Physik & Fahrfähigkeit — direkt prüfungsrelevant ab 2027:',
+        },
+        bullets: [
+          {
+            en: 'Double Speed = 4× Forces: Doubling your speed quadruples BOTH your braking distance AND the centrifugal force pushing you out of a curve (e.g. 100 vs. 50 km/h = 4× sideways force!).',
+            it: 'Velocità doppia = forze 4 volte maggiori: raddoppiando la velocità si quadruplicano SIA lo spazio di frenata SIA la forza centrifuga in curva!',
+            de: 'Doppeltes Tempo = 4-fache Kräfte: Verdoppelst du das Tempo, vervierfachen sich SOWOHL der Bremsweg ALS AUCH die Fliehkraft in der Kurve!',
+          },
+          {
+            en: 'Aquaplaning: High speed + standing water + low tire tread creates a water wedge under the tires. Reaction: take your foot off the gas, declutch (or coast), hold the steering wheel straight — NEVER slam the brakes or steer abruptly!',
+            it: 'Aquaplaning: alta velocità + acqua + battistrada basso formano un cuscino d’acqua sotto le ruote. Reazione: togli il piede dal gas, premi la frizione (o lascia scorrere), tieni il volante dritto — MAI frenate brusche o sterzate!',
+            de: 'Aquaplaning: Hohes Tempo + stehendes Wasser + wenig Profil heben die Reifen auf einen Wasserkeil. Reaktion: Fuss vom Gas, auskuppeln, Lenkrad gerade halten — NIEMALS abrupt bremsen oder stark lenken!',
+          },
+          {
+            en: 'Fatigue, Drugs & Medications (SVG Art. 31 Abs. 2): Microsleep (Sekundenschlaf) is deadly — only a real break/power nap helps (not loud music or open windows!). Switzerland applies ZERO TOLERANCE for THC, cocaine, amphetamines, and impairing medications.',
+            it: 'Stanchezza, droghe e farmaci (LCStr art. 31 cpv. 2): contro il colpo di sonno aiuta solo fermarsi a riposare (non musica o finestrini!). In Svizzera vale TOLLERANZA ZERO per THC, cocaina, anfetamine e farmaci che alterano i riflessi.',
+            de: 'Müdigkeit, Drogen & Medikamente (SVG Art. 31 Abs. 2): Bei Sekundenschlaf-Gefahr hilft nur eine echte Pause/Kurzschlaf! Für THC, Kokain, Amphetamine und beeinträchtigende Medikamente gilt in der Schweiz NULLTOLERANZ.',
+          },
+        ],
+      },
+      {
+        heading: {
+          en: '2-Phase Probation License (Führerausweis auf Probe) & WAB Course',
+          it: 'Patente in prova (2 fasi) e corso obbligatorio WAB',
+          de: 'Führerausweis auf Probe (2-Phasen) & WAB-Kurs',
+        },
+        body: {
+          en: 'Every new Category B driver in Switzerland enters the 2-phase probationary system (SVG Art. 15a):',
+          it: 'Ogni neopatentato di categoria B in Svizzera entra nel sistema in due fasi con patente in prova (LCStr art. 15a):',
+          de: 'Alle Neulenkenden der Kategorie B erhalten zunächst den Führerausweis auf Probe (SVG Art. 15a):',
+        },
+        bullets: [
+          {
+            en: '3-Year Probation + 1-Day WAB Course: You have a 0.1‰ alcohol cap for 3 years AND must complete the mandatory 1-day practical WAB course (Weiterausbildung) within the FIRST 12 months.',
+            it: '3 anni di prova + corso WAB di 1 giorno: limite alcolico 0,1‰ per 3 anni E obbligo di frequentare il corso pratico WAB (1 giornata) entro i PRIMI 12 mesi.',
+            de: '3 Jahre Probezeit + 1-tägiger WAB-Kurs: 0.1 ‰ Alkoholverbot während 3 Jahren UND obligatorischer 1-tägiger WAB-Kurs innerhalb der ERSTEN 12 Monate.',
+          },
+          {
+            en: '1st Serious/Moderate Offense: License withdrawal + probation extended by +1 year.',
+            it: '1ª infrazione medio-grave/grave: ritiro della patente + prolungamento della prova di +1 anno.',
+            de: '1. mittelschwere/schwere Widerhandlung: Ausweisentzug + Verlängerung der Probezeit um +1 Jahr.',
+          },
+          {
+            en: '2nd Withdrawal Offense: Permanent ANNULMENT of the probationary license! You face at least a 1-year waiting period, a mandatory traffic-psychology assessment, and must restart the entire learner/exam process.',
+            it: '2ª infrazione con ritiro: ANNULLAMENTO definitivo della patente in prova! Almeno 1 anno di attesa, perizia psicologica del traffico e nuovo percorso completo da zero.',
+            de: '2. Widerhandlung mit Entzug: Definitive ANNULLIERUNG des Führerausweises auf Probe! Mind. 1 Jahr Sperrfrist, verkehrspsychologisches Gutachten und kompletter Neubeginn.',
+          },
+        ],
+      },
+    ],
+    swissWatchOut: {
+      en: '2027 Swiss Theory Exam Reform (asa): Since January 1, 2027, the official Cat. B exam consists of 55 questions in 45 minutes (max 17 error points out of 165) and integrates VKU perception/physics topics plus automated driving — and VKU must be taken BEFORE the theory exam!',
+      it: 'Riforma esame teorico svizzero 2027 (asa): dal 1° gennaio 2027 l’esame Cat. B prevede 55 domande in 45 minuti (max 17 punti errore su 165) includendo temi VKU e guida automatizzata — inoltre il VKU va frequentato PRIMA dell’esame teorico!',
+      de: 'asa-Theorieprüfung ab 2027: Seit 1. Januar 2027 umfasst die Prüfung 55 Fragen in 45 Minuten (max. 17 Fehlerpunkte von 165) inkl. VKU-Themen & Fahrassistenz — zudem wird der VKU neu VOR der Theorieprüfung absolviert!',
+    },
+    relatedSigns: [
+      'prohib-no-overtaking',
+      'prohib-no-overtaking-trucks',
+      'warning-gravel',
+      'warning-crosswind',
+      'supp-ice-snow',
+      'supp-wet-road',
+    ],
+    videoPlanned: {
+      en: 'Offline explainer video: Overtaking checklist, curve/aquaplaning physics & 2-phase WAB probation.',
+      it: 'Video esplicativo offline: Checklist sorpasso, fisica in curva/aquaplaning e patente di prova WAB.',
+      de: 'Offline-Erklärvideo: Überhol-Checkliste, Kurvenphysik/Aquaplaning & 2-Phasen-WAB-Regeln.',
+    },
+  },
 ];
 
 export const LESSON_MAP = Object.fromEntries(THEORY_LESSONS.map((l) => [l.id, l])) as Record<
