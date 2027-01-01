@@ -28,7 +28,6 @@ import { QUIZ_QUESTIONS } from '../data/questions';
 import { UI } from '../i18n/ui';
 import { SwissSignSvg } from './SwissSignSvg';
 import { ScenarioPlayer } from './ScenarioPlayer';
-import { LessonVideoPlayer } from './LessonVideoPlayer';
 
 interface LessonsViewProps {
   lang: Lang;
@@ -259,9 +258,6 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
           </div>
         </div>
       </article>
-
-      {/* Offline Lesson Explainer Video */}
-      <LessonVideoPlayer topicId={lesson.id} lang={lang} />
 
       {/* Embedded Interactive Scenario */}
       {lesson.relatedScenario && (

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight, Film } from 'lucide-react';
+import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Lang, ScenarioId } from '../types';
 import { SCENARIO_MAP } from '../data/scenarios';
 import { UI } from '../i18n/ui';
@@ -615,19 +615,6 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({ scenarioId, lang
             {activePhase.description[lang]}
           </p>
         </div>
-
-        {/* Clean v2 video slot hook */}
-        {!compact && (
-          <div className="flex items-start gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 px-3 py-2 text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-800/30 dark:text-slate-400">
-            <Film className="w-4 h-4 shrink-0 mt-0.5 text-slate-400" />
-            <div>
-              <span className="font-semibold text-slate-700 dark:text-slate-300">
-                {t.videoPlaceholderBadge}:{' '}
-              </span>
-              {scenario.videoSlotNote[lang]}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

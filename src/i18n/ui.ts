@@ -151,7 +151,7 @@ export const UI: Record<Lang, UiStrings> = {
       dashboard: 'Home',
       lessons: 'Theory',
       signs: 'Signs',
-      scenarios: 'Videos',
+      scenarios: 'Scenarios',
       simulator: '3D Sim',
       quiz: 'Quiz',
     },
@@ -235,7 +235,7 @@ export const UI: Record<Lang, UiStrings> = {
     scenarios: {
       title: 'Interactive Traffic Scenarios',
       subtitle:
-        'Step-by-step animated diagrams showing how Swiss driving rules work in real traffic — built to run 100% offline, ready for video lessons in v2.',
+        'Step-by-step animated diagrams showing how Swiss driving rules work in real traffic — 100% offline.',
       play: 'Play',
       pause: 'Pause',
       restart: 'Replay',
@@ -316,7 +316,7 @@ export const UI: Record<Lang, UiStrings> = {
       dashboard: 'Home',
       lessons: 'Teoria',
       signs: 'Segnali',
-      scenarios: 'Video',
+      scenarios: 'Scenari',
       simulator: 'Sim 3D',
       quiz: 'Quiz',
     },
@@ -400,7 +400,7 @@ export const UI: Record<Lang, UiStrings> = {
     scenarios: {
       title: 'Scenari di Traffico Interattivi',
       subtitle:
-        'Diagrammi animati passo-passo che mostrano come si applicano le regole svizzere — 100% offline, pronti per i video nella v2.',
+        'Diagrammi animati passo-passo che mostrano come si applicano le regole svizzere — 100% offline.',
       play: 'Riproduci',
       pause: 'Pausa',
       restart: 'Ripeti',
@@ -481,7 +481,7 @@ export const UI: Record<Lang, UiStrings> = {
       dashboard: 'Start',
       lessons: 'Theorie',
       signs: 'Signale',
-      scenarios: 'Videos',
+      scenarios: 'Szenarien',
       simulator: '3D-Sim',
       quiz: 'Quiz',
     },
@@ -565,7 +565,7 @@ export const UI: Record<Lang, UiStrings> = {
     scenarios: {
       title: 'Interaktive Verkehrsszenarien',
       subtitle:
-        'Schrittweise animierte Diagramme zu Schweizer Verkehrsregeln — komplett offline lauffähig, bereit für Videos in v2.',
+        'Schrittweise animierte Diagramme zu Schweizer Verkehrsregeln — komplett offline lauffähig.',
       play: 'Abspielen',
       pause: 'Pause',
       restart: 'Nochmal',

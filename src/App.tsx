@@ -154,7 +154,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowSyncModal(true)}
-              title="Cloud Sync (Cloudflare KV)"
+              title="Multi-Device Progress Sync Setup"
               className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition cursor-pointer ${
                 syncStatus === 'synced'
                   ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300'
