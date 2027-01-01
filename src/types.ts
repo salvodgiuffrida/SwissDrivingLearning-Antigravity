@@ -243,7 +243,19 @@ export interface UserProgress {
   simResults?: Record<string, 'passed' | 'failed'>;
   lastStudyDate: string | null;
   streakDays: number;
+  /** Sync metadata (optional for backward compatibility with existing localStorage data) */
+  updatedAt?: number;
+  resetAt?: number;
+  simResetAt?: number;
+  itemTimestamps?: Record<string, number>;
 }
+
+export interface SyncConfig {
+  workerUrl: string;
+  syncKey: string;
+}
+
+export type SyncStatus = 'disconnected' | 'idle' | 'syncing' | 'synced' | 'offline' | 'error';
 
 export type ActiveTab = 'dashboard' | 'lessons' | 'signs' | 'scenarios' | 'simulator' | 'quiz';
 

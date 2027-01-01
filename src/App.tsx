@@ -11,6 +11,9 @@ import {
   WifiOff,
   CheckCircle2,
   Download,
+  Cloud,
+  CloudOff,
+  RefreshCw,
 } from 'lucide-react';
 import type { ActiveTab, Lang, QuizMode, TopicId } from './types';
 import { UI } from './i18n/ui';
@@ -21,6 +24,7 @@ import { SignsView } from './components/SignsView';
 import { ScenariosView } from './components/ScenariosView';
 import { DriveSimulatorView } from './components/DriveSimulatorView';
 import { QuizView } from './components/QuizView';
+import { SyncModal } from './components/SyncModal';
 
 const LANGS: { code: Lang; label: string }[] = [
   { code: 'en', label: 'EN' },
@@ -38,6 +42,14 @@ export default function App() {
     isOnline,
     canInstall,
     triggerInstall,
+    syncConfig,
+    syncStatus,
+    lastSyncedAt,
+    syncError,
+    connectSync,
+    disconnectSync,
+    syncNow,
+    wipeCloudCopy,
     toggleLessonComplete,
     setSignMastered,
     recordQuestionOutcome,
@@ -51,6 +63,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [selectedLesson, setSelectedLesson] = useState<TopicId | null>(null);
   const [quizMode, setQuizMode] = useState<QuizMode>({ type: 'menu' });
+  const [showSyncModal, setShowSyncModal] = useState(false);
 
   const t = UI[lang];
 
@@ -107,7 +120,7 @@ export default function App() {
               <div className="text-sm font-black tracking-tight text-slate-900 dark:text-white leading-none">
                 {t.appName}
               </div>
-              <div className="mt-0.5 hidden text-[11px] font-medium text-slate-500 sm:block dark:text-slate-400">
+              <div className="mt-0.5 hidden whitespace-nowrap text-[11px] font-medium text-slate-500 xl:block dark:text-slate-400">
                 {t.appTagline}
               </div>
             </div>
@@ -136,10 +149,40 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right Controls: Offline Status, Install PWA, Language, Theme */}
+          {/* Right Controls: Cloud Sync, Offline Status, Install PWA, Language, Theme */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowSyncModal(true)}
+              title="Cloud Sync (Cloudflare KV)"
+              className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                syncStatus === 'synced'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300'
+                  : syncStatus === 'error'
+                    ? 'border-red-200 bg-red-50 text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300'
+                    : syncStatus === 'offline'
+                      ? 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-300'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+              }`}
+            >
+              {syncStatus === 'syncing' ? (
+                <RefreshCw className="h-3.5 w-3.5 animate-spin text-blue-600 dark:text-blue-400" />
+              ) : syncStatus === 'error' || syncStatus === 'offline' ? (
+                <CloudOff className="h-3.5 w-3.5" />
+              ) : (
+                <Cloud className="h-3.5 w-3.5" />
+              )}
+              <span className="hidden sm:inline">
+                {syncStatus === 'synced'
+                  ? 'Synced'
+                  : syncStatus === 'syncing'
+                    ? 'Sync...'
+                    : 'Sync'}
+              </span>
+            </button>
+
             <span
-              className={`hidden items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold lg:inline-flex ${
+              className={`hidden items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold xl:inline-flex ${
                 isOnline
                   ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                   : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
@@ -294,6 +337,23 @@ export default function App() {
           })}
         </div>
       </nav>
+
+      {/* Cloudflare Workers + KV Sync Modal */}
+      {showSyncModal && (
+        <SyncModal
+          lang={lang}
+          isOnline={isOnline}
+          syncConfig={syncConfig}
+          syncStatus={syncStatus}
+          lastSyncedAt={lastSyncedAt}
+          syncError={syncError}
+          onClose={() => setShowSyncModal(false)}
+          onConnect={connectSync}
+          onDisconnect={disconnectSync}
+          onSyncNow={syncNow}
+          onWipeCloud={wipeCloudCopy}
+        />
+      )}
     </div>
   );
 }
