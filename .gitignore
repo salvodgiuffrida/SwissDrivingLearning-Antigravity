@@ -8,6 +8,15 @@ dist-ssr/
 *.log
 npm-debug.log*
 
+# Terraform / OpenTofu state & local secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.auto.tfvars
+crash.log
+.terraform.lock.hcl
+
 # Editor & OS files
 .DS_Store
 .vscode/*

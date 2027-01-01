@@ -3,7 +3,8 @@ import { mergeProgress, normalizeProgress, progressSemanticallyEqual } from './p
 
 export const SYNC_CONFIG_STORAGE_KEY = 'swissdrive_sync_config_v1';
 export const DEFAULT_WORKER_URL: string =
-  (import.meta.env?.VITE_SYNC_WORKER_URL as string | undefined)?.trim() || '';
+  (import.meta.env?.VITE_SYNC_WORKER_URL as string | undefined)?.trim() ||
+  'https://swissdrive-sync.salvod-giuffrida-a5f.workers.dev';
 
 const PAIRING_PREFIX = 'SWISSDRIVE-SYNC:';
 const REQUEST_TIMEOUT_MS = 10_000;

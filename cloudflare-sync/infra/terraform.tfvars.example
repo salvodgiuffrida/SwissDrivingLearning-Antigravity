@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars (gitignored) or pass via TF_VAR_* environment variables.
+# Set CLOUDFLARE_API_TOKEN in your shell before running `terraform apply`.
+
+cloudflare_account_id = "your-cloudflare-account-id"
+workers_dev_subdomain = "your-workers-dev-subdomain"
+worker_name           = "swissdrive-sync"
+kv_namespace_title    = "SWISSDRIVE_KV"
+allowed_origins       = "*"

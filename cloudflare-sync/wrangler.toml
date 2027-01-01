@@ -1,6 +1,13 @@
 name = "swissdrive-sync"
 main = "src/index.ts"
-compatibility_date = "2026-01-01"
+compatibility_date = "2026-09-01"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
 
 [vars]
 # Use "*" for personal use (works across localhost, GitHub Pages, installed PWAs),
@@ -9,5 +16,4 @@ ALLOWED_ORIGINS = "*"
 
 [[kv_namespaces]]
 binding = "SWISSDRIVE_KV"
-# Run `npm run kv:create` in cloudflare-sync/ and paste your generated namespace ID below:
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "cff66c51a9ec4ce5909764653b026d8a"
